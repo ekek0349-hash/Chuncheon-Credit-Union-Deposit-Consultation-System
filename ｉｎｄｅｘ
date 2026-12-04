@@ -1,0 +1,1857 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>춘천신협 수신 상담 시스템</title>
+
+<style>
+:root {
+  --navy: #17365d;
+  --blue: #28598a;
+  --light: #eef3f9;
+  --border: #dce3eb;
+  --text: #243247;
+  --muted: #718096;
+  --warning: #a65b10;
+  --red: #c0392b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "맑은 고딕", "Malgun Gothic", sans-serif;
+  background: #f2f5f9;
+  color: var(--text);
+  font-size: 14px;
+}
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 24px 32px;
+}
+
+header h1 {
+  font-size: 26px;
+  margin: 0 0 8px;
+}
+
+header p {
+  margin: 0;
+  color: #c8d8ea;
+  font-size: 13px;
+}
+
+.container {
+  max-width: 1600px;
+  margin: auto;
+  padding: 22px;
+}
+
+.panel, details {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 12px #17365d08;
+}
+
+h2 {
+  font-size: 19px;
+  margin: 0 0 20px;
+  color: var(--navy);
+}
+
+h3 {
+  font-size: 16px;
+  color: var(--navy);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cdd7e4;
+  border-radius: 7px;
+  font-size: 15px;
+  background: white;
+  color: var(--text);
+}
+
+input:focus, select:focus {
+  outline: 2px solid #a8c4e6;
+  border-color: var(--blue);
+}
+
+input[type="checkbox"] {
+  width: auto;
+  margin-right: 7px;
+}
+
+input:disabled {
+  background: #edf0f4;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  font-weight: normal;
+  margin: 9px 0;
+}
+
+button {
+  background: var(--navy);
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 12px 18px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover { background: var(--blue); }
+
+button:disabled {
+  background: #a0aab7;
+  cursor: not-allowed;
+}
+
+.secondary {
+  background: white;
+  color: var(--navy);
+  border: 1px solid var(--border);
+}
+
+.secondary:hover { background: var(--light); }
+
+.full {
+  width: 100%;
+  margin-top: 14px;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 18px;
+  color: var(--navy);
+}
+
+details[open] summary { margin-bottom: 22px; }
+
+.sticky {
+  position: sticky;
+  top: 18px;
+}
+
+.hero {
+  background: var(--navy);
+  color: white;
+  padding: 26px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+}
+
+.hero small { color: #ccdaeb; }
+
+.hero strong {
+  display: block;
+  font-size: clamp(24px, 2.5vw, 36px);
+  margin-top: 12px;
+  letter-spacing: -1px;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 0;
+  border-bottom: 1px solid #e9edf2;
+}
+
+.result-row span { color: var(--muted); }
+.result-row b { text-align: right; }
+
+.highlight {
+  color: var(--navy);
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.notice {
+  background: #f0f4fa;
+  border-left: 3px solid var(--blue);
+  padding: 12px 15px;
+  line-height: 1.7;
+  margin-top: 14px;
+  font-size: 13px;
+}
+
+.warning {
+  background: #fff6e8;
+  border-left: 3px solid #d49b45;
+  padding: 12px 15px;
+  color: var(--warning);
+  line-height: 1.7;
+  margin-top: 14px;
+  font-size: 13px;
+}
+
+.error {
+  background: #fff0ef;
+  color: var(--red);
+  padding: 12px;
+  border-radius: 6px;
+  margin-top: 10px;
+  line-height: 1.6;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+  font-size: 13px;
+}
+
+th {
+  background: #edf2f8;
+  color: var(--navy);
+}
+
+td, th {
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+td:first-child, th:first-child { text-align: left; }
+td input { padding: 8px; font-size: 13px; min-width: 0; }
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.hidden { display: none !important; }
+
+#printArea { display: none; }
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 1000px) {
+  .grid4 { grid-template-columns: repeat(2, 1fr); }
+  .layout { grid-template-columns: 1fr; }
+  .sticky { position: static; }
+}
+
+@media (max-width: 500px) {
+  .grid, .grid4 { grid-template-columns: 1fr; }
+  .container { padding: 10px; }
+  .panel, details { padding: 14px; }
+  header { padding: 20px; }
+  header h1 { font-size: 22px; }
+  table { font-size: 11px; }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  body { background: white; color: black; }
+  header, .container, footer { display: none !important; }
+  #printArea {
+    display: block !important;
+    font-size: 10pt;
+    line-height: 1.4;
+  }
+  #printArea h1 {
+    font-size: 19pt;
+    text-align: center;
+    margin: 0 0 15px;
+  }
+  #printArea h3 {
+    color: black;
+    font-size: 11pt;
+    margin: 13px 0 5px;
+  }
+  #printArea table {
+    margin-top: 5px;
+    font-size: 9pt;
+  }
+  #printArea td, #printArea th {
+    border: 1px solid #aaa;
+    padding: 5px;
+  }
+  #printArea th { color: black; background: #eee; }
+  #printArea section { break-inside: avoid; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>춘천신협 수신 상담 시스템</h1>
+  <p>DEPOSIT CONSULTATION SYSTEM · 직원용 모의 상담판 V1.0</p>
+</header>
+
+<div class="container">
+
+<div class="panel">
+  <h2>고객 상담 조건</h2>
+
+  <div class="grid4">
+    <div>
+      <label for="consultDate">상담일</label>
+      <input type="date" id="consultDate">
+    </div>
+    <div>
+      <label for="branch">상담 지점</label>
+      <select id="branch">
+        <option>본점</option>
+        <option>중앙지점</option>
+        <option>근화지점</option>
+        <option>퇴계지점</option>
+        <option>석사지점</option>
+      </select>
+    </div>
+    <div>
+      <label for="staff">담당 직원</label>
+      <input id="staff" placeholder="직원명">
+    </div>
+    <div>
+      <label for="customer">고객명 (인쇄 시 마스킹)</label>
+      <input id="customer" placeholder="테스트 고객명">
+    </div>
+  </div>
+
+  <div class="grid4" style="margin-top:16px">
+    <label class="check">
+      <input type="checkbox" id="member">
+      조합원
+    </label>
+    <label class="check">
+      <input type="checkbox" id="highIncome">
+      고소득 과세 대상
+    </label>
+    <label class="check">
+      <input type="checkbox" id="taxfreeEligible">
+      비과세종합저축 가입 자격
+    </label>
+    <div>
+      <label for="healthType">건강보험 유형</label>
+      <select id="healthType">
+        <option value="regional">지역가입자</option>
+        <option value="employee">직장가입자</option>
+        <option value="dependent">피부양자</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid" style="margin-top:14px">
+    <div>
+      <label id="healthQuestion" for="otherExceeded">
+        기존 금융소득 기준 초과 여부
+      </label>
+      <select id="otherExceeded">
+        <option value="unknown">확인되지 않음</option>
+        <option value="no">아니요</option>
+        <option value="yes">예</option>
+      </select>
+    </div>
+    <div>
+      <label for="otherIncome">기존 관련 연간소득 (선택)</label>
+      <input id="otherIncome" class="money"
+             inputmode="numeric" placeholder="모르면 비워두세요">
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+
+<main>
+
+<div class="panel">
+  <h2>01. 기본 예·적금 상담</h2>
+
+  <div class="grid">
+    <div>
+      <label for="product">상품 유형</label>
+      <select id="product">
+        <option value="deposit">정기예탁금</option>
+        <option value="saving">정기적금</option>
+      </select>
+    </div>
+    <div>
+      <label id="amountLabel" for="amount">예탁 금액 (원)</label>
+      <input id="amount" class="money" inputmode="numeric"
+             value="100,000,000">
+    </div>
+    <div>
+      <label for="months">가입 기간 (개월)</label>
+      <input type="number" id="months" value="12" min="1" max="120">
+    </div>
+    <div>
+      <label for="rate">기본 연이율 (%)</label>
+      <input type="number" id="rate" value="3.80"
+             min="0" max="100" step="0.01">
+    </div>
+    <div id="taxField">
+      <label for="taxType">과세 유형</label>
+      <select id="taxType">
+        <option value="GENERAL">일반과세 (15.4%)</option>
+        <option value="MEMBER">조합원 예탁금 (1.4%)</option>
+        <option value="MEMBER_HIGH">조합원 예탁금 (고소득)</option>
+        <option value="TAXFREE">비과세종합저축</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="secondary" onclick="setAmount(10000000)">1천만원</button>
+    <button class="secondary" onclick="setAmount(30000000)">3천만원</button>
+    <button class="secondary" onclick="setAmount(50000000)">5천만원</button>
+    <button class="secondary" onclick="setAmount(100000000)">1억원</button>
+  </div>
+
+  <div id="maturityDate" class="notice"></div>
+</div>
+
+<details id="splitPanel">
+  <summary>02. 나눠 넣기 및 출자금 상담</summary>
+
+  <label class="check">
+    <input type="checkbox" id="splitEnabled">
+    나눠 넣기 계산 적용
+  </label>
+
+  <div class="grid">
+    <div>
+      <label for="freeLimit">비과세종합저축 남은 한도</label>
+      <input class="money" id="freeLimit" inputmode="numeric"
+             placeholder="미입력 시 5천만원 가정">
+    </div>
+    <div>
+      <label for="memberLimit">조합원 예탁금 남은 한도</label>
+      <input class="money" id="memberLimit" inputmode="numeric"
+             placeholder="미입력 시 3천만원 가정">
+    </div>
+    <div>
+      <label for="shareLimit">신규 출자금 비과세 남은 한도</label>
+      <input class="money" id="shareLimit" inputmode="numeric"
+             placeholder="미입력 시 설정 한도 가정">
+    </div>
+    <div>
+      <label for="existingShare">기존 출자금</label>
+      <input class="money" id="existingShare" value="0">
+    </div>
+  </div>
+
+  <button class="full" onclick="autoAllocate()">
+    한도에 맞춰 자동 배분
+  </button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>구분</th>
+        <th>배분 금액 (원)</th>
+        <th>기본금리 (%)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>비과세종합저축</td>
+        <td><input class="money" id="splitFree" value="0"></td>
+        <td><input type="number" id="rateFree" value="3.8" min="0" max="100" step="0.01"></td>
+      </tr>
+      <tr>
+        <td>조합원 예탁금</td>
+        <td><input class="money" id="splitMember" value="0"></td>
+        <td><input type="number" id="rateMember" value="3.8" min="0" max="100" step="0.01"></td>
+      </tr>
+      <tr>
+        <td>신규 출자금</td>
+        <td><input class="money" id="newShare" value="0"></td>
+        <td>배당 적용</td>
+      </tr>
+      <tr>
+        <td>일반과세</td>
+        <td><input class="money" id="splitGeneral" value="100,000,000"></td>
+        <td><input type="number" id="rateGeneral" value="3.8" min="0" max="100" step="0.01"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <button class="secondary full" onclick="moveExcess()">
+    한도 초과분 및 차액을 일반과세로 조정
+  </button>
+
+  <div id="splitStatus"></div>
+  <div id="splitResult"></div>
+
+  <h3>출자금 우대 및 예상 배당</h3>
+
+  <div class="grid">
+    <div>
+      <label for="shareDate">신규 출자 예정일</label>
+      <input type="date" id="shareDate">
+    </div>
+    <div>
+      <label for="dividendRate">예상 배당률 (%)</label>
+      <input type="number" id="dividendRate"
+             value="4" min="0" max="100" step="0.1">
+    </div>
+    <div>
+      <label for="usedBonus">이미 우대 적용 중인 예금 잔액</label>
+      <input class="money" id="usedBonus" value="0">
+    </div>
+    <div>
+      <label for="applyBonus">출자 우대 적용 여부</label>
+      <select id="applyBonus">
+        <option value="yes">적용</option>
+        <option value="no">미적용</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="shareResult"></div>
+
+  <div class="warning">
+    배당은 결산 결과 및 총회 의결에 따라 달라집니다.<br>
+    출자금은 예금자보호 대상이 아닙니다.<br>
+    탈퇴 시 출자금 환급은 정관에 따라 제한될 수 있습니다.
+  </div>
+</details>
+
+<details id="comparePanel">
+  <summary>03. 예금·공제 10년 비교</summary>
+
+  <div class="grid">
+    <div>
+      <label for="compareAmount">비교 금액 (원)</label>
+      <input class="money" id="compareAmount" value="100,000,000">
+    </div>
+    <div>
+      <label for="scenario">예금 금리 시나리오</label>
+      <select id="scenario">
+        <option value="stable">현재 금리 유지</option>
+        <option value="gradual">매년 0.25%p 하락</option>
+        <option value="once">2년차부터 0.5%p 하락</option>
+      </select>
+    </div>
+    <div>
+      <label for="refundRate">뉴보너스 설계서 만기 환급률 (%)</label>
+      <input type="number" id="refundRate" min="100"
+             step="0.01" placeholder="예: 141.25">
+    </div>
+    <div>
+      <label for="pensionRate">바로받는 연금공제 공시이율 (%)</label>
+      <input type="number" id="pensionRate"
+             min="0" max="100" step="0.01"
+             placeholder="현재 공시이율 입력">
+    </div>
+    <div>
+      <label for="existingInsurance">기존 일시납 보험·공제 합계</label>
+      <input class="money" id="existingInsurance"
+             placeholder="확인 후 입력">
+    </div>
+    <div>
+      <label for="insuranceTaxfree">보험차익 비과세 요건</label>
+      <select id="insuranceTaxfree">
+        <option value="unknown">확인 전</option>
+        <option value="yes">직원이 충족 확인</option>
+        <option value="no">충족하지 않음</option>
+      </select>
+    </div>
+  </div>
+
+  <button class="secondary full" onclick="syncCompare()">
+    기본 상담 금액 불러오기
+  </button>
+
+  <div id="compareResult"></div>
+
+  <div class="warning">
+    공제상품은 설계서 기준으로 안내해야 합니다.
+    공시이율이 변동될 수 있으며 사업비, 중도해지,
+    세제 요건 등에 따라 실제 수령액은 달라집니다.
+    단순 총수령액 비교이며 현금흐름의 시간가치는 반영하지 않습니다.
+  </div>
+</details>
+
+<details>
+  <summary>04. 계산 기준 및 관리자 설정</summary>
+
+  <div class="warning">
+    아래 설정은 첨부 개발서의 모의 계산 기준입니다.
+    법령, 중앙회 지침 및 실제 전산 결과와 대조하기 전에는
+    확정적인 금융 상담 자료로 사용할 수 없습니다.
+  </div>
+
+  <div class="grid" style="margin-top:16px">
+    <div>
+      <label for="healthRate">건강보험료율 (%)</label>
+      <input type="number" id="healthRate" min="0"
+             max="100" step="0.001" placeholder="확인 후 입력">
+    </div>
+    <div>
+      <label for="careRate">건보료 대비 장기요양보험료 비율 (%)</label>
+      <input type="number" id="careRate" min="0"
+             max="100" step="0.01" placeholder="확인 후 입력">
+    </div>
+    <div>
+      <label for="highTax">고소득 조합원 소득세율 (%)</label>
+      <input type="number" id="highTax" min="0"
+             max="100" step="0.1" placeholder="미확정">
+    </div>
+    <div>
+      <label for="highRural">고소득 조합원 농특세율 (%)</label>
+      <input type="number" id="highRural" min="0"
+             max="100" step="0.1" placeholder="미확정">
+    </div>
+    <div>
+      <label for="highLocal">고소득 지방소득세</label>
+      <select id="highLocal">
+        <option value="">확인 전</option>
+        <option value="0.1">소득세의 10%</option>
+        <option value="0">미적용</option>
+      </select>
+    </div>
+    <div>
+      <label for="shareTaxLimit">출자금 비과세 한도 (원)</label>
+      <input class="money" id="shareTaxLimit" value="20,000,000">
+    </div>
+  </div>
+
+  <h3>건강보험 금융소득 반영 가정</h3>
+  <label class="check">
+    <input type="checkbox" id="includeMember">
+    조합원 저율과세 이자 포함
+  </label>
+  <label class="check">
+    <input type="checkbox" id="includeHigh">
+    고소득 조합원 이자 포함
+  </label>
+  <label class="check">
+    <input type="checkbox" id="includeDividend" checked>
+    과세 대상 배당 포함
+  </label>
+
+  <label class="check">
+    <input type="checkbox" id="verified">
+    직원이 계산 기준과 적용 시점을 확인함
+  </label>
+
+  <p class="muted">
+    세금은 세목별 10원 미만 절사, 이자는 원 미만 절사합니다.
+    장기 비교는 현재 설정한 세율과 한도가 유지된다는 가정입니다.
+    법령 시행일별 자동 적용은 지원하지 않습니다.
+  </p>
+</details>
+
+</main>
+
+<aside class="sticky">
+
+<div class="panel">
+  <h2>실시간 상담 결과</h2>
+
+  <div class="hero">
+    <small>만기 예상 수령액 (예·적금)</small>
+    <strong id="finalAmount">-</strong>
+  </div>
+
+  <div class="result-row">
+    <span>예·적금 원금</span>
+    <b id="totalPrincipal">-</b>
+  </div>
+  <div class="result-row">
+    <span>세전 이자</span>
+    <b id="grossInterest">-</b>
+  </div>
+  <div class="result-row">
+    <span>소득세</span>
+    <b id="incomeTax">-</b>
+  </div>
+  <div class="result-row">
+    <span>지방소득세</span>
+    <b id="localTax">-</b>
+  </div>
+  <div class="result-row">
+    <span>농어촌특별세</span>
+    <b id="ruralTax">-</b>
+  </div>
+  <div class="result-row">
+    <span>총 세금</span>
+    <b id="totalTax">-</b>
+  </div>
+  <div class="result-row">
+    <span>세후 이자</span>
+    <b class="highlight" id="netInterest">-</b>
+  </div>
+  <div class="result-row">
+    <span>월평균 환산 이자</span>
+    <b id="monthlyInterest">-</b>
+  </div>
+  <div class="result-row">
+    <span>일반과세 대비 절세액</span>
+    <b class="highlight" id="taxSaving">-</b>
+  </div>
+  <div class="result-row">
+    <span>신규 출자금 (예금과 별도)</span>
+    <b id="sharePrincipal">-</b>
+  </div>
+
+  <div id="mainError"></div>
+  <div id="mainNotice" class="notice"></div>
+</div>
+
+<div class="panel">
+  <h2>건강보험료 예상 영향</h2>
+  <div id="healthResult"></div>
+</div>
+
+<div class="panel">
+  <h2>상담 결과 출력</h2>
+
+  <label class="check">
+    <input type="checkbox" checked disabled>
+    기본 상담 결과
+  </label>
+  <label class="check">
+    <input type="checkbox" id="printSplit" checked>
+    나눠 넣기 결과
+  </label>
+  <label class="check">
+    <input type="checkbox" id="printShare" checked>
+    출자금 효과
+  </label>
+  <label class="check">
+    <input type="checkbox" id="printHealth" checked>
+    건강보험료 영향
+  </label>
+  <label class="check">
+    <input type="checkbox" id="printCompare">
+    10년 상품 비교
+  </label>
+
+  <button id="printButton" class="full" onclick="printReport()">
+    상담 결과 미리보기 · 인쇄
+  </button>
+  <button class="secondary full" onclick="resetForm()">
+    새 상담 시작
+  </button>
+</div>
+
+</aside>
+</div>
+</div>
+
+<div id="printArea"></div>
+
+<footer>
+  춘천신협 수신 상담 시스템 · 개발 검증판<br>
+  개인정보 및 상담내역을 별도 서버에 저장하지 않습니다.
+</footer>
+
+<script>
+"use strict";
+
+/* ========================================
+   1. 기본 금융 설정
+======================================== */
+
+const CONFIG = {
+  taxfreeLimit: 50000000,
+  memberLimit: 30000000,
+  insuranceLimit: 100000000,
+  regionalThreshold: 10000000,
+  employeeThreshold: 20000000,
+  dependentThreshold: 20000000,
+  shareBonus: [
+    {share: 50000000, bonus: 0.5, limit: 150000000},
+    {share: 40000000, bonus: 0.4, limit: 150000000},
+    {share: 30000000, bonus: 0.3, limit: 150000000},
+    {share: 20000000, bonus: 0.2, limit: 100000000},
+    {share: 10000000, bonus: 0.1, limit: 50000000},
+    {share: 0, bonus: 0, limit: 0}
+  ]
+};
+
+const TAX_NAMES = {
+  GENERAL: "일반과세",
+  MEMBER: "조합원 예탁금",
+  MEMBER_HIGH: "고소득 조합원",
+  TAXFREE: "비과세종합저축"
+};
+
+const $ = id => document.getElementById(id);
+const val = id => $(id).value;
+const checked = id => $(id).checked;
+const blank = id => val(id).trim() === "";
+const set = (id, value) => { $(id).value = value; };
+const html = (id, value) => { $(id).innerHTML = value; };
+const text = (id, value) => { $(id).textContent = value; };
+
+let STATE = null;
+
+function num(id) {
+  const s = val(id).replace(/,/g, "").trim();
+  if (s === "") return 0;
+  const n = Number(s);
+  return Number.isFinite(n) ? n : NaN;
+}
+
+function fmt(n) {
+  return Number.isFinite(n)
+    ? Math.round(n).toLocaleString("ko-KR") + "원"
+    : "산정 불가";
+}
+
+function floor(n) {
+  return Math.floor(n + 0.0000001);
+}
+
+function floor10(n) {
+  return floor(n / 10) * 10;
+}
+
+function pct(n) {
+  return Number(n).toFixed(2) + "%";
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;",
+    '"': "&quot;", "'": "&#39;"
+  })[c]);
+}
+
+function localToday() {
+  const d = new Date();
+  return [
+    d.getFullYear(),
+    String(d.getMonth()+1).padStart(2,"0"),
+    String(d.getDate()).padStart(2,"0")
+  ].join("-");
+}
+
+function dateUTC(s) {
+  return new Date(s + "T00:00:00Z");
+}
+
+function addMonths(date, months) {
+  const d = dateUTC(date);
+  const day = d.getUTCDate();
+  d.setUTCDate(1);
+  d.setUTCMonth(d.getUTCMonth() + months);
+  const last = new Date(Date.UTC(
+    d.getUTCFullYear(), d.getUTCMonth()+1, 0
+  )).getUTCDate();
+
+  d.setUTCDate(Math.min(day,last));
+  return d.toISOString().slice(0,10);
+}
+
+function limit(id, max) {
+  return blank(id) ? max : Math.min(num(id), max);
+}
+
+function row(label, value) {
+  return `<div class="result-row">
+    <span>${label}</span><b>${value}</b>
+  </div>`;
+}
+
+function fail(message) {
+  throw new Error(message);
+}
+
+/* ========================================
+   2. 과세 및 이자 계산
+======================================== */
+
+function taxSettings(type) {
+  if (type === "GENERAL")
+    return {income: 0.14, local: 0.1, rural: 0};
+
+  if (type === "MEMBER")
+    return {income: 0, local: 0, rural: 0.014};
+
+  if (type === "TAXFREE")
+    return {income: 0, local: 0, rural: 0};
+
+  if (type === "MEMBER_HIGH") {
+    if (blank("highTax") || blank("highRural") ||
+        blank("highLocal") || !checked("verified"))
+      fail("고소득 조합원 세율과 적용 기준을 먼저 확인하세요.");
+
+    return {
+      income: num("highTax") / 100,
+      local: num("highLocal"),
+      rural: num("highRural") / 100
+    };
+  }
+
+  fail("잘못된 과세 유형입니다.");
+}
+
+function calculateTax(interest, type) {
+  const t = taxSettings(type);
+
+  const income = floor10(interest * t.income);
+  const local = floor10(income * t.local);
+  const rural = floor10(interest * t.rural);
+  const total = income + local + rural;
+
+  return {income, local, rural, total};
+}
+
+function healthIncluded(type) {
+  if (type === "GENERAL") return true;
+  if (type === "MEMBER") return checked("includeMember");
+  if (type === "MEMBER_HIGH") return checked("includeHigh");
+  return false;
+}
+
+function calculateProduct(amount, rate, months, type, product, bonus = 0, eligible = 0) {
+
+  const principal = product === "saving"
+    ? amount * months : amount;
+
+  const gross = product === "saving"
+    ? floor(amount * rate / 1200 * months * (months + 1) / 2)
+    : floor((amount * rate + eligible * bonus) * months / 1200);
+
+  const tax = calculateTax(gross,type);
+  const generalTax = calculateTax(gross,"GENERAL");
+  const net = gross - tax.total;
+
+  return {
+    principal,
+    gross,
+    income: tax.income,
+    local: tax.local,
+    rural: tax.rural,
+    tax: tax.total,
+    net,
+    maturity: principal + net,
+    saving: generalTax.total - tax.total,
+    financial: healthIncluded(type) ? gross : 0,
+    bonusInterest: product === "deposit"
+      ? floor(eligible * bonus * months / 1200) : 0
+  };
+}
+
+function sumResults(list) {
+  const result = {
+    principal:0,gross:0,income:0,local:0,rural:0,
+    tax:0,net:0,maturity:0,saving:0,
+    financial:0,bonusInterest:0
+  };
+
+  list.forEach(r => {
+    Object.keys(result).forEach(k => {
+      result[k] += r[k];
+    });
+  });
+
+  return result;
+}
+
+/* ========================================
+   3. 자동 배분 및 출자 우대
+======================================== */
+
+function setAmount(n) {
+  set("amount",n.toLocaleString("ko-KR"));
+  recalculate();
+}
+
+function memberTax() {
+  return checked("highIncome")
+    ? "MEMBER_HIGH" : "MEMBER";
+}
+
+function freeRemaining() {
+  return limit("freeLimit", CONFIG.taxfreeLimit);
+}
+
+function memberRemaining() {
+  return limit("memberLimit", CONFIG.memberLimit);
+}
+
+function autoAllocate() {
+  if (val("product") !== "deposit") return;
+
+  let remaining = num("amount");
+
+  const free = checked("taxfreeEligible")
+    ? Math.max(0,Math.min(remaining,freeRemaining())) : 0;
+
+  remaining -= free;
+
+  const member = checked("member")
+    ? Math.max(0,Math.min(remaining,memberRemaining())) : 0;
+
+  remaining -= member;
+
+  set("splitFree",free.toLocaleString("ko-KR"));
+  set("splitMember",member.toLocaleString("ko-KR"));
+  set("newShare","0");
+  set("splitGeneral",remaining.toLocaleString("ko-KR"));
+
+  ["rateFree","rateMember","rateGeneral"].forEach(id => {
+    set(id,val("rate"));
+  });
+
+  $("splitEnabled").checked = true;
+  $("splitPanel").open = true;
+  recalculate();
+}
+
+function moveExcess() {
+  const free = checked("taxfreeEligible")
+    ? Math.max(0,Math.min(num("splitFree"),freeRemaining())) : 0;
+
+  const member = checked("member")
+    ? Math.max(0,Math.min(num("splitMember"),memberRemaining())) : 0;
+
+  const remaining = num("amount") - free - member - num("newShare");
+
+  if (remaining < 0) {
+    alert("출자금과 배분 금액의 합계가 상담 금액을 초과합니다.");
+    return;
+  }
+
+  set("splitFree",free.toLocaleString("ko-KR"));
+  set("splitMember",member.toLocaleString("ko-KR"));
+  set("splitGeneral",remaining.toLocaleString("ko-KR"));
+  recalculate();
+}
+
+function getBonus(share) {
+  return CONFIG.shareBonus.find(t => share >= t.share);
+}
+
+function calculateShares(newShare, enabled) {
+  const existing = num("existingShare");
+  const total = existing + newShare;
+  const tier = getBonus(total);
+
+  const bonus = enabled && val("applyBonus") === "yes"
+    ? tier.bonus : 0;
+
+  const available = bonus > 0
+    ? Math.max(0,tier.limit - num("usedBonus")) : 0;
+
+  const date = val("consultDate");
+  const year = Number(date.slice(0,4));
+  const start = Date.UTC(year,0,1);
+  const end = Date.UTC(year+1,0,1);
+  const days = (end-start)/86400000;
+  const shareDate = dateUTC(val("shareDate")).getTime();
+
+  const heldDays = Math.max(0,
+    Math.min(days,(end-shareDate)/86400000)
+  );
+
+  const nextStart = Date.UTC(year+1,0,1);
+  const nextEnd = Date.UTC(year+2,0,1);
+
+  const nextHeldDays = Math.max(0,Math.min(
+    nextEnd-nextStart,nextEnd-shareDate
+  )) / 86400000;
+
+  const nextDays = (nextEnd-nextStart)/86400000;
+  const dRate = num("dividendRate")/100;
+
+  const cap = num("shareTaxLimit");
+  const existingFree = Math.min(existing,cap);
+
+  const newFree = Math.max(0,Math.min(
+    newShare,
+    Math.max(0,cap-existingFree),
+    blank("shareLimit") ? cap : num("shareLimit")
+  ));
+
+  function dividend(newFraction) {
+    const gross = floor(existing*dRate)
+      + floor(newShare*dRate*newFraction);
+
+    const free = floor(existingFree*dRate)
+      + floor(newFree*dRate*newFraction);
+
+    const taxable = Math.max(0,gross-free);
+    const tax = calculateTax(taxable,"GENERAL").total;
+
+    return {gross,free,taxable,tax,net:gross-tax};
+  }
+
+  const nextTier = CONFIG.shareBonus
+    .filter(t => t.share > total)
+    .sort((a,b) => a.share-b.share)[0];
+
+  return {
+    existing,newShare,total,tier,bonus,available,heldDays,
+    current:dividend(heldDays/days),
+    next:dividend(nextHeldDays/nextDays),
+    nextTier
+  };
+}
+
+function validateTax(type, principal) {
+  if (type === "TAXFREE") {
+    if (!checked("taxfreeEligible"))
+      fail("비과세종합저축 가입 자격을 확인하세요.");
+
+    if (principal > freeRemaining())
+      fail("비과세종합저축 잔여 한도를 초과합니다.");
+  }
+
+  if (type === "MEMBER" || type === "MEMBER_HIGH") {
+    if (!checked("member"))
+      fail("조합원 여부를 먼저 확인하세요.");
+
+    if (type !== memberTax())
+      fail("고소득 체크 상태와 과세 유형이 일치하지 않습니다.");
+
+    if (principal > memberRemaining())
+      fail("조합원 예탁금 잔여 한도를 초과합니다.");
+  }
+}
+
+/* ========================================
+   4. 건강보험료 모의 계산
+======================================== */
+
+function calculateHealth(financial) {
+  const type = val("healthType");
+  const existingKnown = !blank("otherIncome");
+  const existing = num("otherIncome");
+  const answer = val("otherExceeded");
+
+  const threshold = type === "regional"
+    ? CONFIG.regionalThreshold
+    : type === "employee"
+      ? CONFIG.employeeThreshold
+      : CONFIG.dependentThreshold;
+
+  const total = existingKnown ? existing + financial : financial;
+  const exceeded = total > threshold || answer === "yes";
+  const remaining = Math.max(0,threshold-total);
+
+  if (type === "dependent") {
+    return {
+      annual:null,
+      message: exceeded
+        ? "피부양자 자격 상실 가능성: 소득·재산 요건 확인 필요"
+        : "입력 소득 기준으로는 한도 이내입니다. 자격 유지 여부는 별도 확인해야 합니다.",
+      remaining:existingKnown ? remaining : null,
+      financial
+    };
+  }
+
+  let assessed;
+
+  if (existingKnown) {
+    if (type === "regional") {
+      const before = existing > threshold ? existing : 0;
+      const after = total > threshold ? total : 0;
+      assessed = Math.max(0,after-before);
+    } else {
+      assessed = Math.max(0,total-threshold)
+        - Math.max(0,existing-threshold);
+    }
+  } else if (answer === "yes") {
+    assessed = financial;
+  } else if (financial > threshold) {
+    assessed = type === "regional"
+      ? financial : financial-threshold;
+  } else {
+    return {
+      annual:null,
+      remaining:null,
+      financial,
+      message:"다른 소득 금액이 확인되지 않아 증가액을 확정할 수 없습니다. 기준 초과 여부를 확인하세요."
+    };
+  }
+
+  if (assessed === 0) {
+    return {
+      annual:0,remaining,financial,
+      message:"입력한 소득에 따른 단순 모의 계산상 증가액 없음"
+    };
+  }
+
+  if (blank("healthRate") || blank("careRate") ||
+      !checked("verified")) {
+    return {
+      annual:null,remaining,financial,
+      message:"보험료 산정 가능성이 있습니다. 관리자 설정에서 적용 요율과 기준을 확인하세요."
+    };
+  }
+
+  const health = floor(assessed*num("healthRate")/100);
+  const care = floor(health*num("careRate")/100);
+
+  return {
+    annual:health+care,
+    health,care,remaining,financial,
+    message:existingKnown
+      ? "입력 소득 기준의 단순 예상 증가액"
+      : "다른 소득 세부 금액 미확인에 따른 참고용 추정치"
+  };
+}
+
+function healthHTML(h) {
+  return row("반영 가정 금융소득",fmt(h.financial))
+    + row("연 예상 보험료 증가",fmt(h.annual))
+    + row("월 예상 증가액",
+      h.annual === null ? "산정 불가" : fmt(h.annual/12))
+    + row("소득 기준까지 남은 금액",
+      h.remaining === null ? "확인 필요" : fmt(h.remaining))
+    + `<div class="warning">${h.message}</div>`
+    + `<p class="muted">
+       실제 보험료는 소득 종류, 다른 소득, 재산 및
+       국민건강보험공단의 적용 기준과 시점에 따라 달라집니다.
+       </p>`;
+}
+
+/* ========================================
+   5. 10년 상품 비교
+======================================== */
+
+function compareDeposits(amount, parts) {
+  if (parts.length === 0) fail("비교할 예금이 없습니다.");
+
+  const total = parts.reduce((s,p) => s+p.amount,0);
+  if (total <= 0) fail("비교할 예금 금액을 입력하세요.");
+
+  let balance = amount;
+  let totalTax = 0;
+  let healthTotal = 0;
+  let healthKnown = true;
+
+  const yearly = [];
+
+  for (let year = 0; year < 10; year++) {
+    let available = balance;
+    let totalNet = 0;
+    let financial = 0;
+    let gross = 0;
+
+    parts.forEach((part,index) => {
+      let allocation = index === parts.length-1
+        ? available
+        : Math.min(available,floor(balance*part.amount/total));
+
+      available -= allocation;
+
+      let rate = part.rate;
+
+      if (val("scenario") === "gradual") rate -= year*0.25;
+      if (val("scenario") === "once" && year > 0) rate -= 0.5;
+
+      rate = Math.max(0,rate);
+
+      let eligible = allocation;
+
+      if (part.type === "TAXFREE")
+        eligible = Math.min(allocation,freeRemaining());
+
+      if (part.type === "MEMBER" || part.type === "MEMBER_HIGH")
+        eligible = Math.min(allocation,memberRemaining());
+
+      const excess = allocation-eligible;
+
+      const a = calculateProduct(
+        eligible,rate,12,part.type,"deposit"
+      );
+
+      const b = calculateProduct(
+        excess,rate,12,"GENERAL","deposit"
+      );
+
+      totalNet += a.net+b.net;
+      totalTax += a.tax+b.tax;
+      financial += a.financial+b.financial;
+      gross += a.gross+b.gross;
+    });
+
+    balance += totalNet;
+
+    const h = calculateHealth(financial);
+
+    if (h.annual === null) healthKnown = false;
+    else healthTotal += h.annual;
+
+    yearly.push({
+      year:year+1,gross,net:totalNet,
+      balance,health:h.annual
+    });
+  }
+
+  return {
+    total:balance,
+    tax:totalTax,
+    health:healthKnown ? healthTotal : null,
+    afterHealth:healthKnown ? balance-healthTotal : null,
+    yearly
+  };
+}
+
+function calculateCompare(parts) {
+  const amount = num("compareAmount");
+
+  if (amount <= 0) fail("10년 비교 금액을 입력하세요.");
+
+  const deposit = compareDeposits(amount,parts);
+
+  const eligible = val("insuranceTaxfree") === "yes"
+    && !blank("existingInsurance")
+    && amount+num("existingInsurance") <= CONFIG.insuranceLimit
+    && checked("verified");
+
+  let refund = null;
+  let pension = null;
+
+  if (!blank("refundRate")) {
+    if (num("refundRate") < 100)
+      fail("뉴보너스 만기 환급률은 설계서를 다시 확인하세요.");
+
+    refund = floor(amount*num("refundRate")/100);
+  }
+
+  if (!blank("pensionRate")) {
+    const monthly = floor(amount*num("pensionRate")/1200);
+    pension = {monthly,total:amount+monthly*120};
+  }
+
+  const bonusTax = eligible && refund !== null ? 0 : null;
+  const pensionTax = eligible && pension !== null ? 0 : null;
+
+  const table = `
+    <table>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>예금 재예치</th>
+          <th>뉴보너스</th>
+          <th>바로받는 연금</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>납입원금</td>
+          <td>${fmt(amount)}</td>
+          <td>${fmt(amount)}</td>
+          <td>${fmt(amount)}</td>
+        </tr>
+        <tr>
+          <td>수령 방식</td>
+          <td>매년 재예치</td>
+          <td>만기 일시금</td>
+          <td>매월 수령</td>
+        </tr>
+        <tr>
+          <td>10년 총수령액</td>
+          <td><b>${fmt(deposit.total)}</b><br>세후</td>
+          <td>${refund === null ? "환급률 입력 필요" : fmt(refund)}</td>
+          <td>${pension === null ? "공시이율 입력 필요" : fmt(pension.total)}</td>
+        </tr>
+        <tr>
+          <td>예상 세금</td>
+          <td>${fmt(deposit.tax)}</td>
+          <td>${bonusTax === null ? "확인 필요" : fmt(bonusTax)}</td>
+          <td>${pensionTax === null ? "확인 필요" : fmt(pensionTax)}</td>
+        </tr>
+        <tr>
+          <td>10년 건보료 영향</td>
+          <td>${fmt(deposit.health)}</td>
+          <td>${bonusTax === 0 ? "0원 가정" : "확인 필요"}</td>
+          <td>${pensionTax === 0 ? "0원 가정" : "확인 필요"}</td>
+        </tr>
+        <tr>
+          <td>건보료 차감 후</td>
+          <td><b>${fmt(deposit.afterHealth)}</b></td>
+          <td>${bonusTax === 0 ? fmt(refund) : "미확정"}</td>
+          <td>${pensionTax === 0 ? fmt(pension.total) : "미확정"}</td>
+        </tr>
+        <tr>
+          <td>상품 특징</td>
+          <td>1년 단위 재예치</td>
+          <td>1년 후 70% 인출 가정<br>${fmt(amount*0.7)}</td>
+          <td>월 ${pension === null ? "미입력" : fmt(pension.monthly)}</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="muted">
+      예금은 출자 우대 제외, 입력한 세율·잔여 한도 유지 및
+      초과분 일반과세를 가정합니다.
+      공제금액은 개발서의 단순 계산이며 설계서와 다를 수 있습니다.
+    </p>`;
+
+  const yearlyTable = `
+    <details style="margin-top:12px;padding:12px">
+      <summary style="font-size:14px">예금 연도별 계산 내역</summary>
+      <table>
+        <tr>
+          <th>연차</th><th>세후 이자</th><th>재예치 잔액</th>
+        </tr>
+        ${deposit.yearly.map(y=>`
+          <tr>
+            <td>${y.year}년차</td>
+            <td>${fmt(y.net)}</td>
+            <td>${fmt(y.balance)}</td>
+          </tr>`).join("")}
+      </table>
+    </details>`;
+
+  return {table,yearlyTable};
+}
+
+function syncCompare() {
+  set("compareAmount",num("amount").toLocaleString("ko-KR"));
+  recalculate();
+}
+
+/* ========================================
+   6. 실시간 화면 계산
+======================================== */
+
+function recalculate() {
+  STATE = null;
+
+  html("mainError","");
+  html("splitStatus","");
+  html("splitResult","");
+  html("shareResult","");
+  html("compareResult","");
+
+  $("printButton").disabled = true;
+
+  const product = val("product");
+  const saving = product === "saving";
+
+  text("amountLabel",saving ? "월 납입액 (원)" : "예탁 금액 (원)");
+
+  if (saving) $("splitEnabled").checked = false;
+  $("splitEnabled").disabled = saving;
+
+  const split = checked("splitEnabled") && !saving;
+
+  $("taxField").classList.toggle("hidden",split);
+  $("splitFree").disabled = !checked("taxfreeEligible");
+  $("splitMember").disabled = !checked("member");
+  $("highIncome").disabled = !checked("member");
+
+  const healthQuestions = {
+    regional:"기존 금융소득 1천만원 초과 여부",
+    employee:"기존 보수 외 소득 2천만원 초과 여부",
+    dependent:"기존 관련 소득 2천만원 초과 여부"
+  };
+
+  text("healthQuestion",healthQuestions[val("healthType")]);
+
+  try {
+    const numeric = document.querySelectorAll(
+      ".money, input[type='number']"
+    );
+
+    numeric.forEach(input => {
+      if (input.value.trim() === "") return;
+
+      const n = Number(input.value.replace(/,/g,""));
+
+      if (!Number.isFinite(n) || n < 0 ||
+          n > Number.MAX_SAFE_INTEGER ||
+          (input.classList.contains("money") && !Number.isInteger(n)) ||
+          (input.max !== "" && n > Number(input.max)) ||
+          (input.min !== "" && n < Number(input.min))) {
+        fail("입력 금액 또는 비율의 허용 범위를 확인하세요.");
+      }
+    });
+
+    const amount = num("amount");
+    const months = num("months");
+    const rate = num("rate");
+
+    if (amount <= 0) fail("상담 금액을 입력하세요.");
+    if (!Number.isInteger(months) || months < 1 || months > 120)
+      fail("가입 기간은 1~120개월로 입력하세요.");
+
+    if (blank("consultDate") || blank("shareDate"))
+      fail("상담일과 출자 예정일을 입력하세요.");
+
+    if (blank("rate")) fail("기본 금리를 입력하세요.");
+
+    const maturity = addMonths(val("consultDate"),months);
+    text("maturityDate","예상 만기일: "+maturity);
+
+    const warnings = [];
+    const newShare = split ? num("newShare") : 0;
+
+    const shares = calculateShares(newShare,split);
+    let parts = [];
+
+    if (split) {
+      const free = num("splitFree");
+      const member = num("splitMember");
+      const general = num("splitGeneral");
+
+      const allocated = free+member+newShare+general;
+      const difference = amount-allocated;
+
+      html("splitStatus",
+        row("배분 합계",fmt(allocated))
+        + row("상담 금액과의 차액",fmt(difference)));
+
+      if (difference !== 0)
+        fail("배분 합계가 상담 금액과 일치해야 합니다.");
+
+      if (newShare > 0 && !checked("member"))
+        fail("신규 출자 상담은 조합원 조건을 확인하세요.");
+
+      if (free > 0) validateTax("TAXFREE",free);
+      if (member > 0) validateTax(memberTax(),member);
+
+      parts = [
+        {type:"TAXFREE",amount:free,rate:num("rateFree")},
+        {type:memberTax(),amount:member,rate:num("rateMember")},
+        {type:"GENERAL",amount:general,rate:num("rateGeneral")}
+      ].filter(p => p.amount > 0);
+
+      if (blank("shareLimit"))
+        warnings.push("출자금 비과세 잔여 한도 미확인.");
+
+    } else {
+      const type = val("taxType");
+      validateTax(type,saving ? amount*months : amount);
+      parts = [{type,amount,rate}];
+    }
+
+    if (parts.some(p=>p.type==="TAXFREE") && blank("freeLimit"))
+      warnings.push("비과세종합저축 잔여 한도 미확인: 5천만원 가정.");
+
+    if (parts.some(p=>p.type.startsWith("MEMBER")) && blank("memberLimit"))
+      warnings.push("조합원 예탁금 잔여 한도 미확인: 3천만원 가정.");
+
+    if (!checked("verified"))
+      warnings.push("세율·법령 적용 시점·상품 조건 미검증 상태입니다.");
+
+    let bonusRemaining = shares.available;
+
+    const calculated = parts.map(p => {
+      const bonusEligible = Math.min(p.amount,bonusRemaining);
+      bonusRemaining -= bonusEligible;
+
+      const result = calculateProduct(
+        p.amount,p.rate,months,p.type,product,
+        shares.bonus,bonusEligible
+      );
+
+      return {...p,result,bonusEligible};
+    });
+
+    const total = sumResults(calculated.map(p=>p.result));
+
+    if (!Number.isSafeInteger(total.maturity))
+      fail("계산 가능한 금액 범위를 초과하였습니다.");
+
+    text("finalAmount",fmt(total.maturity));
+    text("totalPrincipal",fmt(total.principal));
+    text("grossInterest",fmt(total.gross));
+    text("incomeTax",fmt(total.income));
+    text("localTax",fmt(total.local));
+    text("ruralTax",fmt(total.rural));
+    text("totalTax",fmt(total.tax));
+    text("netInterest",fmt(total.net));
+    text("monthlyInterest",fmt(Math.round(total.net/months/1000)*1000));
+    text("taxSaving",fmt(total.saving));
+    text("sharePrincipal",fmt(newShare));
+
+    const splitTable = `
+      <table>
+        <tr>
+          <th>과세 유형</th>
+          <th>세전 이자</th>
+          <th>세금</th>
+          <th>세후 이자</th>
+          <th>만기 수령액</th>
+        </tr>
+        ${calculated.map(p=>`
+          <tr>
+            <td>${TAX_NAMES[p.type]}<br>${pct(p.rate)}
+            ${p.bonusEligible>0
+              ? `<br>우대 +${shares.bonus}%p<br>${fmt(p.bonusEligible)} 적용`
+              : ""}</td>
+            <td>${fmt(p.result.gross)}</td>
+            <td>${fmt(p.result.tax)}</td>
+            <td>${fmt(p.result.net)}</td>
+            <td>${fmt(p.result.maturity)}</td>
+          </tr>
+        `).join("")}
+        <tr>
+          <th>합계</th>
+          <th>${fmt(total.gross)}</th>
+          <th>${fmt(total.tax)}</th>
+          <th>${fmt(total.net)}</th>
+          <th>${fmt(total.maturity)}</th>
+        </tr>
+      </table>`;
+
+    const shareTable =
+      row("출자금 합계",fmt(shares.total))
+      + row("출자 우대금리","+"+shares.bonus.toFixed(1)+"%p")
+      + row("우대 적용 가능 한도",fmt(shares.available))
+      + row("이번 예금 세전 우대이자",fmt(total.bonusInterest))
+      + row("신규 출자 올해 보유일수",shares.heldDays+"일")
+      + row("올해 예상 배당 (세전)",fmt(shares.current.gross))
+      + row("올해 예상 배당 (세후)",fmt(shares.current.net))
+      + row("내년 예상 배당 (세후)",fmt(shares.next.net))
+      + (shares.nextTier
+        ? `<div class="notice">
+          출자금 ${fmt(shares.nextTier.share-shares.total)}
+          추가 시 우대 +${shares.nextTier.bonus}%p 구간
+          </div>`
+        : `<div class="notice">최고 우대 구간입니다.</div>`);
+
+    if (split) {
+      html("splitResult",splitTable);
+      html("shareResult",shareTable);
+    }
+
+    const consultationYear = Number(val("consultDate").slice(0,4));
+    const maturityYear = Number(maturity.slice(0,4));
+
+    const dividend = split && checked("includeDividend")
+      && maturityYear === consultationYear+1
+      ? shares.current.taxable : 0;
+
+    const health = calculateHealth(total.financial+dividend);
+
+    html("healthResult",
+      `<p class="muted">예상 이자 지급연도: ${maturityYear}년</p>`
+      + healthHTML(health));
+
+    html("mainNotice",
+      warnings.length
+        ? warnings.map(w=>escapeHTML(w)).join("<br>")
+        : "입력한 조건으로 계산한 예상 금액입니다.");
+
+    let comparison = null;
+
+    try {
+      comparison = calculateCompare(parts);
+      html("compareResult",comparison.table+comparison.yearlyTable);
+    } catch(e) {
+      html("compareResult",
+        `<div class="warning">${escapeHTML(e.message)}</div>`);
+    }
+
+    STATE = {
+      total,shares,split,splitTable,shareTable,
+      health,comparison,maturity,warnings
+    };
+
+    $("printButton").disabled = false;
+
+  } catch(e) {
+
+    [
+      "finalAmount","totalPrincipal","grossInterest",
+      "incomeTax","localTax","ruralTax","totalTax",
+      "netInterest","monthlyInterest","taxSaving","sharePrincipal"
+    ].forEach(id=>text(id,"-"));
+
+    html("mainError",`<div class="error">${escapeHTML(e.message)}</div>`);
+    html("mainNotice","입력 조건을 수정하면 자동으로 다시 계산됩니다.");
+    html("healthResult","정상적인 상담 조건을 입력하세요.");
+  }
+}
+
+/* ========================================
+   7. A4 인쇄 및 상담 보고서
+======================================== */
+
+function maskName(name) {
+  const chars = [...name.trim()];
+
+  if (!chars.length) return "고객";
+  if (chars.length === 1) return "*";
+  if (chars.length === 2) return chars[0]+"*";
+
+  return chars[0]+"*".repeat(chars.length-2)+chars.at(-1);
+}
+
+function printReport() {
+  recalculate();
+
+  if (!STATE) {
+    alert("입력 오류를 수정한 후 인쇄하세요.");
+    return;
+  }
+
+  if (checked("printCompare") && !STATE.comparison) {
+    alert("10년 비교 조건을 확인하세요.");
+    return;
+  }
+
+  const s = STATE;
+
+  const report = `
+    <h1>춘천신협 수신 상담 안내서</h1>
+    <table>
+      <tr>
+        <th>고객명</th>
+        <td>${escapeHTML(maskName(val("customer")))}</td>
+        <th>상담일</th>
+        <td>${escapeHTML(val("consultDate"))}</td>
+      </tr>
+      <tr>
+        <th>상담 지점</th>
+        <td>${escapeHTML(val("branch"))}</td>
+        <th>담당 직원</th>
+        <td>${escapeHTML(val("staff"))}</td>
+      </tr>
+    </table>
+
+    <section>
+      <h3>01. 기본 상담 결과</h3>
+      <table>
+        <tr><th>예·적금 원금</th><td>${fmt(s.total.principal)}</td></tr>
+        <tr><th>가입 기간</th><td>${num("months")}개월</td></tr>
+        <tr><th>예상 만기일</th><td>${s.maturity}</td></tr>
+        <tr><th>세전 이자</th><td>${fmt(s.total.gross)}</td></tr>
+        <tr><th>세금 합계</th><td>${fmt(s.total.tax)}</td></tr>
+        <tr><th>세후 이자</th><td>${fmt(s.total.net)}</td></tr>
+        <tr><th>만기 예상 수령액</th><td><b>${fmt(s.total.maturity)}</b></td></tr>
+        <tr><th>일반과세 대비 절세액</th><td>${fmt(s.total.saving)}</td></tr>
+        <tr><th>별도 출자금</th><td>${fmt(s.shares.newShare)}</td></tr>
+      </table>
+    </section>
+
+    ${checked("printSplit") && s.split ? `
+      <section><h3>02. 나눠 넣기 결과</h3>${s.splitTable}</section>
+    `:""}
+
+    ${checked("printShare") && s.split ? `
+      <section>
+        <h3>03. 출자금 상담</h3>
+        ${s.shareTable}
+        <p>출자금은 예금자보호 대상이 아니며 배당은 총회 의결에
+        따라 달라집니다. 출자금 환급은 정관에 따라 제한될 수 있습니다.</p>
+      </section>
+    `:""}
+
+    ${checked("printHealth") ? `
+      <section><h3>04. 건강보험료 영향</h3>${healthHTML(s.health)}</section>
+    `:""}
+
+    ${checked("printCompare") ? `
+      <section>
+        <h3>05. 10년 상품 비교</h3>
+        ${s.comparison.table}
+        <p>공제는 계약 조건, 사업비, 중도해지 및 세제 요건에 따라
+        실제 수령액이 달라집니다. 정확한 금액은 설계서를 확인하세요.</p>
+      </section>
+    `:""}
+
+    <p style="border-top:1px solid #999;padding-top:8px;font-size:9pt">
+      본 자료는 모의 계산에 따른 예상치이며 확정 금액이 아닙니다.
+      예금자보호 여부 및 한도는 관련 법령과 상품별 안내를 따릅니다.
+      실제 세금 및 건강보험료는 관계 기관의 산정 기준에 따릅니다.
+    </p>
+
+    <p style="font-size:9pt">
+      ${s.warnings.map(w=>escapeHTML(w)).join("<br>")}
+    </p>`;
+
+  html("printArea",report);
+  window.print();
+}
+
+/* ========================================
+   8. 초기화 및 입력 이벤트
+======================================== */
+
+function resetForm() {
+  if (confirm("현재 상담 내용을 초기화하시겠습니까?"))
+    window.location.reload();
+}
+
+document.querySelectorAll(".money").forEach(input=>{
+  input.addEventListener("input",()=>{
+    const raw = input.value.replace(/,/g,"");
+
+    if (/^\d+$/.test(raw)) {
+      const n = Number(raw);
+      if (Number.isSafeInteger(n))
+        input.value = n.toLocaleString("ko-KR");
+    }
+  });
+});
+
+document.addEventListener("input",event=>{
+  if (event.target.matches("input, select")) recalculate();
+});
+
+document.addEventListener("change",event=>{
+  if (event.target.matches("input, select")) recalculate();
+});
+
+set("consultDate",localToday());
+set("shareDate",localToday());
+recalculate();
+
+</script>
+
+</body>
+</html>
