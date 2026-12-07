@@ -3,41 +3,114 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>춘천신협 스마트 수신 상담 V2</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>춘천신협 스마트 수신 상담 V3.0</title>
 
 <style>
-* { box-sizing:border-box; }
+
+:root {
+  --navy:#17365d;
+  --blue:#28598a;
+  --bg:#f1f4f8;
+  --border:#dce4ed;
+  --text:#24364b;
+  --muted:#718096;
+  --orange:#9b601e;
+}
+
+* {
+  box-sizing:border-box;
+}
+
 body {
   margin:0;
-  background:#f1f4f8;
-  color:#24364b;
-  font-family:"맑은 고딕",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  font-family:"맑은 고딕","Malgun Gothic",sans-serif;
+  font-size:14px;
 }
+
 header {
-  background:#17365d;
+  background:var(--navy);
   color:white;
   padding:24px 32px;
 }
-header h1 { margin:0 0 8px; font-size:25px; }
-header small { color:#c5d5e9; }
-main { max-width:1450px; margin:auto; padding:22px; }
+
+header h1 {
+  margin:0 0 8px;
+  font-size:26px;
+}
+
+header small {
+  color:#c9d8e9;
+}
+
+main {
+  max-width:1500px;
+  margin:auto;
+  padding:22px;
+}
+
+.tabs {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:20px;
+}
+
+.tabs button {
+  background:white;
+  color:var(--navy);
+  border:1px solid var(--border);
+}
+
+.tabs button.active {
+  background:var(--navy);
+  color:white;
+}
+
+.page {
+  display:none;
+}
+
+.page.active {
+  display:block;
+}
+
 .layout {
   display:grid;
-  grid-template-columns:1fr 1fr;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
   gap:18px;
   align-items:start;
 }
+
 .panel {
   background:white;
-  border:1px solid #dde4ed;
+  border:1px solid var(--border);
   padding:22px;
   border-radius:12px;
-  margin-bottom:16px;
+  margin-bottom:18px;
+  box-shadow:0 3px 12px #17365d07;
 }
-h2 { font-size:19px; color:#17365d; margin:0 0 18px; }
-h3 { color:#17365d; font-size:16px; }
-label { display:block; font-weight:bold; margin:12px 0 7px; }
+
+h2 {
+  font-size:19px;
+  color:var(--navy);
+  margin:0 0 18px;
+}
+
+h3 {
+  color:var(--navy);
+  font-size:16px;
+}
+
+label {
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin:12px 0 7px;
+}
+
 input,select {
   width:100%;
   padding:12px;
@@ -45,831 +118,3875 @@ input,select {
   border:1px solid #c9d5e3;
   border-radius:7px;
   background:white;
+  color:var(--text);
 }
-input[type=checkbox] { width:auto; }
+
+input:focus,select:focus {
+  outline:2px solid #b1c9e3;
+  border-color:var(--blue);
+}
+
+input[type=checkbox] {
+  width:auto;
+}
+
 button {
   border:0;
   border-radius:7px;
   padding:12px 16px;
-  background:#17365d;
+  background:var(--navy);
   color:white;
   cursor:pointer;
   font-weight:bold;
 }
+
+button:hover {
+  opacity:.88;
+}
+
+.secondary {
+  background:#e8eef6;
+  color:var(--navy);
+}
+
 .buttons {
   display:flex;
   flex-wrap:wrap;
   gap:7px;
   margin:10px 0;
 }
+
 .buttons button {
   background:#e8eef6;
-  color:#17365d;
+  color:var(--navy);
 }
+
 .grid {
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:12px;
 }
+
 .hero {
-  padding:22px;
-  background:#17365d;
+  padding:23px;
+  background:var(--navy);
   border-radius:10px;
   color:white;
+  margin-bottom:12px;
 }
+
+.hero small {
+  color:#d3e1f1;
+}
+
 .hero strong {
   display:block;
-  font-size:32px;
+  font-size:clamp(24px,2.6vw,34px);
   margin-top:10px;
+  letter-spacing:-1px;
 }
+
 .line {
   display:flex;
   justify-content:space-between;
+  align-items:center;
   gap:12px;
   padding:11px 0;
   border-bottom:1px solid #e3e9f0;
 }
+
+.line span {
+  color:#607086;
+}
+
+.line b {
+  text-align:right;
+}
+
 .tip {
-  border-left:4px solid #28598a;
+  border-left:4px solid var(--blue);
   padding:14px;
   background:#f0f5fa;
   margin:12px 0;
   line-height:1.7;
 }
+
 .warning {
   background:#fff4e5;
-  color:#8b541c;
+  color:var(--orange);
   padding:14px;
   margin:12px 0;
   border-radius:7px;
   line-height:1.7;
 }
-small,p { line-height:1.7; }
-summary { cursor:pointer; font-weight:bold; color:#17365d; }
+
+.error {
+  background:#fff0ef;
+  color:#b3261e;
+  padding:13px;
+  border-radius:7px;
+  margin:10px 0;
+}
+
+small,p {
+  line-height:1.7;
+}
+
+.muted {
+  color:var(--muted);
+  font-size:12px;
+}
+
+details {
+  margin-top:18px;
+  border-top:1px solid var(--border);
+  padding-top:15px;
+}
+
+summary {
+  cursor:pointer;
+  font-weight:bold;
+  color:var(--navy);
+}
+
 table {
   width:100%;
   border-collapse:collapse;
   font-size:13px;
+  margin-top:12px;
 }
+
 td,th {
-  border-bottom:1px solid #dce4ee;
+  border-bottom:1px solid var(--border);
   padding:10px 5px;
   text-align:right;
+  overflow-wrap:anywhere;
 }
-td:first-child,th:first-child { text-align:left; }
-th { background:#eef3f9; }
-.full { width:100%; margin-top:12px; }
-#printArea { display:none; }
+
+td:first-child,th:first-child {
+  text-align:left;
+}
+
+th {
+  background:#eef3f9;
+  color:var(--navy);
+}
+
+.full {
+  width:100%;
+  margin-top:12px;
+}
+
+.bar {
+  height:36px;
+  display:flex;
+  overflow:hidden;
+  border-radius:6px;
+  margin:14px 0;
+  background:#e3e8ef;
+}
+
+.bar div {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:12px;
+  font-weight:bold;
+  overflow:hidden;
+}
+
+.bonusBar {
+  background:#28598a;
+  color:white;
+}
+
+.normalBar {
+  background:#b8c7d7;
+  color:#17365d;
+}
+
+footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:24px;
+}
+
+#printArea {
+  display:none;
+}
+
 @media(max-width:850px) {
-  .layout,.grid { grid-template-columns:1fr; }
+  .layout {
+    grid-template-columns:1fr;
+  }
+
+  main {
+    padding:12px;
+  }
+
+  header {
+    padding:20px;
+  }
 }
-@page { size:A4 portrait; margin:12mm; }
+
+@media(max-width:480px) {
+  .grid {
+    grid-template-columns:1fr;
+  }
+
+  .panel {
+    padding:15px;
+  }
+}
+
+@page {
+  size:A4 portrait;
+  margin:11mm;
+}
+
 @media print {
-  header,main { display:none!important; }
-  body { background:white;color:black;font-size:10pt; }
-  #printArea { display:block; }
-  .tip,.warning { background:white; }
+
+  header,main,footer {
+    display:none!important;
+  }
+
+  body {
+    background:white;
+    color:black;
+    font-size:10pt;
+  }
+
+  #printArea {
+    display:block;
+  }
+
+  #printArea h1 {
+    font-size:20pt;
+    margin:0 0 10px;
+  }
+
+  #printArea h2 {
+    font-size:13pt;
+    margin:12px 0 6px;
+  }
+
+  #printArea h3 {
+    font-size:11pt;
+    margin:10px 0 5px;
+  }
+
+  #printArea .line {
+    padding:5px 0;
+  }
+
+  #printArea .tip,
+  #printArea .warning {
+    background:white;
+    color:black;
+    padding:6px 9px;
+    margin:6px 0;
+    border:1px solid #aaa;
+  }
+
+  #printArea p {
+    margin:5px 0;
+  }
+
+  #printArea section {
+    break-inside:avoid;
+  }
 }
+
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>춘천신협 스마트 수신 상담</h1>
-<small>SMART FINANCIAL CONSULTATION · V2.0 모의 상담판</small>
+  <h1>춘천신협 스마트 수신 상담</h1>
+  <small>
+    SMART FINANCIAL CONSULTATION · V3.0 모의 상담판
+  </small>
 </header>
 
 <main>
+
+<nav class="tabs">
+  <button class="active" onclick="openPage('consult',this)">
+    간편 수신 상담
+  </button>
+
+  <button onclick="openPage('health',this)">
+    금융소득 · 건강보험료
+  </button>
+
+  <button onclick="openPage('insurance',this)">
+    공제상품 비교
+  </button>
+
+  <button onclick="openPage('settings',this)">
+    계산 기준 설정
+  </button>
+</nav>
+
+
+<!-- =====================================
+     1. 간편 수신 상담
+===================================== -->
+
+<div id="consult" class="page active">
+
 <div class="layout">
 
 <div>
+
 <section class="panel">
+
 <h2>01. 간편 상담</h2>
 
-<label>예치금액 (만원)</label>
-<input id="amount" type="number" min="1" value="10000">
+<label id="amountLabel">예치금액 (만원)</label>
+
+<input id="amount"
+       type="number"
+       min="1"
+       max="10000000"
+       step="0.01"
+       value="10000">
 
 <div class="buttons">
+
 <button onclick="put('amount',3000)">3천만</button>
 <button onclick="put('amount',5000)">5천만</button>
 <button onclick="put('amount',10000)">1억</button>
 <button onclick="put('amount',20000)">2억</button>
 <button onclick="put('amount',30000)">3억</button>
+<button onclick="put('amount',50000)">5억</button>
+
 </div>
 
 <div class="grid">
+
 <div>
-<label>상품</label>
+<label>상품 유형</label>
 <select id="product">
-<option value="deposit">정기예금</option>
-<option value="saving">정기적금 (월납입액)</option>
+  <option value="deposit">정기예탁금</option>
+  <option value="saving">정기적금</option>
 </select>
 </div>
+
 <div>
-<label>기본금리 (%)</label>
-<input id="rate" type="number" value="3.8" min="0" max="100" step="0.01">
+<label>기본 연금리 (%)</label>
+<input id="rate"
+       type="number"
+       min="0"
+       max="30"
+       step="0.01"
+       value="3.80">
 </div>
+
 <div>
-<label>기간 (개월)</label>
-<input id="months" type="number" value="12" min="1" max="120">
+<label>가입 기간 (개월)</label>
+<select id="months">
+  <option value="3">3개월</option>
+  <option value="6">6개월</option>
+  <option value="12" selected>12개월</option>
+  <option value="13">13개월</option>
+  <option value="14">14개월</option>
+  <option value="15">15개월</option>
+  <option value="24">24개월</option>
+  <option value="36">36개월</option>
+  <option value="60">60개월</option>
+</select>
 </div>
+
 <div>
-<label>과세 혜택</label>
+<label>과세 유형</label>
 <select id="tax">
-<option value="general">일반과세</option>
-<option value="member">조합원 저율과세 1.4% 확인</option>
-<option value="free">비과세종합저축 자격 확인</option>
-<option value="both">두 가지 모두 가능</option>
+  <option value="general">일반과세</option>
+  <option value="member">조합원 저율과세 확인</option>
+  <option value="memberHigh">고소득 조합원</option>
+  <option value="free">비과세종합저축</option>
+  <option value="both">저율과세 + 비과세</option>
 </select>
 </div>
+
 <div>
 <label>현재 출자금 (만원)</label>
-<input id="share" type="number" value="0" min="0">
+<input id="share"
+       type="number"
+       value="0"
+       min="0"
+       step="0.01">
 </div>
+
 <div>
 <label>추가 출자금 (만원)</label>
-<input id="newShare" type="number" value="0" min="0">
-</div>
+<input id="newShare"
+       type="number"
+       value="0"
+       min="0"
+       step="0.01">
 </div>
 
-<label>고객의 자금 사용 계획</label>
+</div>
+
+<label>고객의 자금 사용 목적</label>
+
 <select id="purpose">
-<option value="unknown">아직 모름</option>
-<option value="short">1~3년 내 사용 예정</option>
-<option value="long">10년 이상 여유자금</option>
-<option value="monthly">매월 생활비 필요</option>
+  <option value="unknown">아직 확인하지 않음</option>
+  <option value="short">3년 이내 사용 예정</option>
+  <option value="long">10년 이상 여유자금</option>
+  <option value="monthly">매월 생활비 마련</option>
+  <option value="tax">세금 및 건보료 절감 관심</option>
 </select>
-
-<details style="margin-top:20px">
-<summary>상세 조건 및 한도 설정</summary>
-
-<label>저율과세 남은 한도 (만원)</label>
-<input id="memberLimit" type="number" min="0" max="3000" placeholder="미확인">
-
-<label>비과세종합저축 남은 한도 (만원)</label>
-<input id="freeLimit" type="number" min="0" max="5000" placeholder="미확인">
-
-<label>이미 우대 적용 중인 예금 (만원)</label>
-<input id="usedBonus" type="number" min="0" placeholder="미확인">
-
-<label>예상 배당률 (%)</label>
-<input id="dividend" type="number" value="4" min="0" max="100" step="0.1">
-
-<small>
-저율과세 및 비과세는 실제 가입 자격과 잔여 한도를
-확인한 경우에만 적용합니다.
-</small>
-</details>
-</section>
-
-<section class="panel">
-<h2>02. 금융소득 · 건강보험료</h2>
-
-<label>건강보험 가입 유형</label>
-<select id="healthType">
-<option value="regional">지역가입자</option>
-<option value="employee">직장가입자</option>
-<option value="dependent">피부양자</option>
-</select>
-
-<label>기존 연간 건보료 반영 대상 금융소득 (만원)</label>
-<input id="otherIncome" type="number" min="0" placeholder="모르면 비워두세요">
-
-<label>
-<input id="includeInterest" type="checkbox" checked>
-이번 일반과세 예금이자 합산
-</label>
 
 <details>
-<summary>기타 소득 및 종합과세 설정</summary>
 
-<label>기타 건보료 평가소득 (연간 만원)</label>
-<input id="otherAssessed" type="number" min="0" value="0">
+<summary>상세 조건 및 잔여 한도</summary>
 
-<label>기존 종합과세 대상 금융소득 (만원)</label>
-<input id="taxableIncome" type="number" min="0" placeholder="모르면 비워두세요">
+<div class="grid">
 
-<label>건강보험료율 (%)</label>
-<input id="healthRate" type="number" value="7.19" min="0" max="100" step="0.001">
+<div>
+<label>조합원 예탁금 남은 한도 (만원)</label>
+<input id="memberLimit"
+       type="number"
+       min="0"
+       max="3000"
+       step="0.01"
+       placeholder="미확인">
+</div>
 
-<label>장기요양보험료 비율 (%)</label>
-<input id="careRate" type="number" value="13.14" min="0" max="100" step="0.01">
+<div>
+<label>비과세종합저축 남은 한도 (만원)</label>
+<input id="freeLimit"
+       type="number"
+       min="0"
+       max="5000"
+       step="0.01"
+       placeholder="미확인">
+</div>
+
+<div>
+<label>기존 우대금리 적용 예금 (만원)</label>
+<input id="usedBonus"
+       type="number"
+       min="0"
+       step="0.01"
+       placeholder="없으면 0 입력">
+</div>
+
+<div>
+<label>예상 배당률 (%)</label>
+<input id="dividendRate"
+       type="number"
+       min="0"
+       max="30"
+       step="0.01"
+       value="4">
+</div>
+
+</div>
+
+<label>
+<input id="highMemberConfirmed" type="checkbox">
+고소득 조합원 과세 기준 확인 완료
+</label>
+
+<p class="muted">
+과세 유형별 가입 자격과 남은 한도는 실제 전산에서
+확인한 후 입력합니다. 미확인 한도는 적용하지 않습니다.
+</p>
 
 </details>
+
+</section>
+
+
+<section class="panel">
+
+<h2>02. 금융소득 간편 확인</h2>
+
+<label>건강보험 유형</label>
+
+<select id="consultHealthType">
+  <option value="unknown">확인하지 않음</option>
+  <option value="regional">지역가입자</option>
+  <option value="employee">직장가입자</option>
+  <option value="dependent">피부양자</option>
+</select>
+
+<label>기존 연간 이자·배당소득 (만원)</label>
+
+<input id="consultIncome"
+       type="number"
+       min="0"
+       step="0.01"
+       placeholder="모르면 비워두세요">
+
+<label>
+<input id="includeNewDividend" type="checkbox">
+신규 출자 예상 배당 중 건보료 반영 대상 포함
+</label>
+
+<p class="muted">
+이번 예금의 일반과세 이자는 자동 합산합니다.
+다른 소득이나 재산은 계산하지 않습니다.
+기존 금융소득은 이번 예금의 이자 지급연도를 기준으로
+입력합니다.
+</p>
+
+<div id="consultHealthResult"></div>
+
+</section>
+
+</div>
+
+
+<div>
+
+<section class="panel">
+
+<h2>실시간 상담 결과</h2>
+
+<div id="basicResult"></div>
+
+</section>
+
+
+<section class="panel">
+
+<h2>추천 상담 방향</h2>
+
+<div id="guideResult"></div>
+
+</section>
+
+
+<section class="panel">
+
+<h2>출자금 추가 상담 효과</h2>
+
+<div id="shareResult"></div>
+
+</section>
+
+
+<section class="panel">
+
+<h2>고객 맞춤 자산관리 안내서</h2>
+
+<button class="full" onclick="printConsult()">
+  고객용 A4 안내서 인쇄
+</button>
+
+<button class="full secondary" onclick="copyAI()">
+  AI 상담 분석용 자료 복사
+</button>
+
+<button class="full secondary" onclick="resetAll()">
+  새 상담 시작
+</button>
+
+<p class="muted">
+상담 방향은 금융 계산 결과를 이용한 규칙 기반 안내입니다.
+실제 생성형 AI API는 연결되어 있지 않습니다.
+</p>
+
+</section>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =====================================
+     2. 금융소득 건강보험료
+===================================== -->
+
+<div id="health" class="page">
+
+<div class="layout">
+
+<div>
+
+<section class="panel">
+
+<h2>금융소득 건강보험료 계산기</h2>
+
+<p class="muted">
+이자소득과 배당소득만 계산합니다.
+근로소득, 사업소득, 연금소득, 임대소득 및 재산은
+반영하지 않습니다.
+</p>
+
+<label>건강보험 가입 유형</label>
+
+<select id="healthType">
+  <option value="regional">지역가입자</option>
+  <option value="employee">직장가입자</option>
+  <option value="dependent">피부양자</option>
+</select>
+
+<label>기존 연간 이자·배당소득 (만원)</label>
+
+<input id="healthIncome"
+       type="number"
+       value="1000"
+       min="0"
+       step="0.01">
+
+<div class="buttons">
+
+<button onclick="put('healthIncome',500)">500만</button>
+<button onclick="put('healthIncome',1000)">1천만</button>
+<button onclick="put('healthIncome',1001)">1,001만</button>
+<button onclick="put('healthIncome',1500)">1,500만</button>
+<button onclick="put('healthIncome',2000)">2천만</button>
+<button onclick="put('healthIncome',3000)">3천만</button>
+
+</div>
+
+<label>추가 예상 이자·배당소득 (만원)</label>
+
+<input id="additionalIncome"
+       type="number"
+       min="0"
+       step="0.01"
+       value="0">
+
+<button class="full secondary"
+        onclick="loadConsultIncome()">
+  수신 상담에서 계산한 이자 불러오기
+</button>
+
+<details>
+
+<summary>금융소득 종합과세 별도 확인</summary>
+
+<label>가입 전 종합과세 대상 금융소득 (만원)</label>
+
+<input id="separateTaxIncome"
+       type="number"
+       min="0"
+       step="0.01"
+       placeholder="비워두면 기존 금융소득과 동일 가정">
+
+<label>추가 종합과세 대상 금융소득 (만원)</label>
+
+<input id="additionalTaxIncome"
+       type="number"
+       min="0"
+       step="0.01"
+       placeholder="비워두면 추가 금융소득과 동일 가정">
+
+<p class="muted">
+건강보험료에 반영되는 금융소득과 종합과세 대상
+금융소득이 다른 경우에만 별도로 입력합니다.
+</p>
+
+</details>
+
+</section>
+
+
+<section class="panel">
+
+<h2>건강보험료 계산 기준</h2>
+
+<div id="healthCriteria"></div>
+
+</section>
+
+</div>
+
+
+<div>
+
+<section class="panel">
+
+<h2>예상 건강보험료</h2>
 
 <div id="healthResult"></div>
 
-<small>
-2026년 요율 기준. 재산보험료, 세대 합산, 경감 및
-보험료 상한은 제외합니다.
-예금이자가 지급되는 연도의 소득에 합산해야 합니다.
-</small>
+<button class="full" onclick="printHealth()">
+  건강보험료 안내서 인쇄
+</button>
 
 </section>
+
 
 <section class="panel">
-<h2>03. 장기 공제상품 비교</h2>
 
-<label>비교할 일시납 금액 (만원)</label>
-<input id="insuranceAmount" type="number" min="1" value="5000">
+<h2>금융소득별 건강보험료 비교</h2>
 
-<label>뉴보너스 설계서상 10년 환급률 (%)</label>
-<input id="refund" type="number" min="0" placeholder="실제 설계서 확인 후 입력">
+<div id="healthTable"></div>
 
-<details>
-<summary>이론적 적립 모형 (직원 연구용)</summary>
-
-<label>공시이율 가정 (%)</label>
-<input id="publicRate" type="number" value="3.5" min="0" max="100" step="0.01">
-
-<label>초년도 보너스이율 가정 (%p)</label>
-<input id="bonusRate" type="number" min="0" max="100" step="0.01" placeholder="상품 버전 확인 후 입력">
-
-<div id="modelResult"></div>
-
-<small>
-사업비 및 위험공제료 차감 전 이론적 수치입니다.
-실제 환급률이나 고객 제안 금액으로 사용하지 않습니다.
-</small>
-</details>
-
-<label>연금공제 설계서상 월 수령액 (원)</label>
-<input id="pensionMonthly" type="number" min="0" placeholder="설계서 기준">
-
-<div id="insuranceResult"></div>
-
-<small>
-공제는 예금과 다른 상품입니다.
-비과세 충족 여부, 만기환급금, 중도해지 손실,
-보장 조건 등을 반드시 확인해야 합니다.
-</small>
 </section>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =====================================
+     3. 공제상품 비교
+===================================== -->
+
+<div id="insurance" class="page">
+
+<div class="layout">
+
+<div>
+
+<section class="panel">
+
+<h2>10년 자산관리 상품 비교</h2>
+
+<label>비교금액 (만원)</label>
+
+<input id="insuranceAmount"
+       type="number"
+       value="10000"
+       min="1"
+       step="0.01">
+
+<div class="buttons">
+
+<button onclick="put('insuranceAmount',3000)">3천만</button>
+<button onclick="put('insuranceAmount',5000)">5천만</button>
+<button onclick="put('insuranceAmount',10000)">1억</button>
+
+</div>
+
+<button class="full secondary" onclick="loadCompareAmount()">
+  현재 수신 상담 금액 불러오기
+</button>
+
+<label>예금 연금리 (%)</label>
+
+<input id="compareRate"
+       type="number"
+       min="0"
+       max="30"
+       step="0.01"
+       value="3.8">
+
+<label>향후 예금 금리 전망</label>
+
+<select id="scenario">
+  <option value="stable">현재 금리 유지</option>
+  <option value="gradual">매년 0.25%p 하락</option>
+  <option value="once">2년차부터 0.5%p 하락</option>
+</select>
+
+<label>뉴보너스 실제 설계서 환급률 (%)</label>
+
+<input id="refundRate"
+       type="number"
+       min="0"
+       max="1000"
+       step="0.01"
+       placeholder="설계서 확인 후 입력">
+
+<label>바로받는 연금공제 실제 월 수령액 (원)</label>
+
+<input id="pensionMonthly"
+       type="number"
+       min="0"
+       step="1"
+       placeholder="설계서 확인 후 입력">
+
+<label>기존 일시납 저축성 보험·공제 (만원)</label>
+
+<input id="existingInsurance"
+       type="number"
+       min="0"
+       step="0.01"
+       placeholder="없으면 0 입력">
+
+<label>보험차익 비과세 요건</label>
+
+<select id="insuranceTaxfree">
+  <option value="unknown">미확인</option>
+  <option value="yes">직원이 비과세 요건 확인</option>
+  <option value="no">비과세 요건 미충족</option>
+</select>
+
+</section>
+
+
+<section class="panel">
+
+<h2>뉴보너스 적립률 연구 모형</h2>
+
+<div class="grid">
+
+<div>
+<label>공시이율 가정 (%)</label>
+<input id="publicRate"
+       type="number"
+       min="0"
+       max="30"
+       step="0.01"
+       value="3.5">
 </div>
 
 <div>
-<section class="panel">
-<h2>실시간 계산 결과</h2>
-<div id="result"></div>
-</section>
-
-<section class="panel">
-<h2>추천 상담 방향</h2>
-<div id="guide"></div>
-</section>
-
-<section class="panel">
-<h2>같은 자금 기준 출자 효과</h2>
-<div id="shareResult"></div>
-</section>
-
-<section class="panel">
-<h2>고객 맞춤 상담 자료</h2>
-<button class="full" onclick="printReport()">고객용 A4 안내서 인쇄</button>
-<button class="full" onclick="copyAI()">AI 상담 분석용 내용 복사</button>
-
-<small>
-AI 분석용 데이터에는 이름, 주민등록번호,
-계좌번호 등 개인정보를 포함하지 않습니다.
-현재 상담 방향은 규칙 기반이며 AI API에
-직접 연결되어 있지 않습니다.
-</small>
-</section>
+<label>초년도 보너스이율 (%p)</label>
+<input id="bonusRate"
+       type="number"
+       min="0"
+       max="30"
+       step="0.01"
+       placeholder="확인 후 입력">
 </div>
 
 </div>
+
+<div id="modelResult"></div>
+
+<div class="warning">
+이 모형은 사업비 및 위험공제료 차감 전 이론적 계산입니다.
+실제 뉴보너스 환급률이나 지급액이 아니며,
+고객용 안내서에 포함하지 않습니다.
+</div>
+
+</section>
+
+</div>
+
+
+<div>
+
+<section class="panel">
+
+<h2>상품별 10년 예상 결과</h2>
+
+<div id="insuranceResult"></div>
+
+</section>
+
+
+<section class="panel">
+
+<h2>공제 상담 시 확인 사항</h2>
+
+<div class="tip">
+10년 이상 사용하지 않을 여유자금인지 먼저 확인합니다.
+단기 사용 예정 자금은 장기 공제와 분리하여 관리하는 것이
+중요합니다.
+</div>
+
+<div class="tip">
+바로받는 연금공제는 실제 가입설계서의 월 수령액,
+공시이율 변동 조건 및 원금 반환 조건을 확인합니다.
+</div>
+
+<div class="warning">
+공제상품은 중도해지 시 원금 손실이 발생할 수 있습니다.
+비과세 적용 여부 및 환급금은 실제 계약 조건에 따라
+달라질 수 있습니다.
+</div>
+
+</section>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =====================================
+     4. 계산 기준 설정
+===================================== -->
+
+<div id="settings" class="page">
+
+<div class="layout">
+
+<div>
+
+<section class="panel">
+
+<h2>건강보험료 계산 기준</h2>
+
+<label>적용 기준연도</label>
+<input id="baseYear"
+       type="number"
+       value="2026"
+       min="2026"
+       max="2100">
+
+<label>건강보험료율 (%)</label>
+<input id="healthRate"
+       type="number"
+       value="7.19"
+       min="0"
+       max="100"
+       step="0.001">
+
+<label>소득 대비 장기요양보험료율 (%)</label>
+<input id="careIncomeRate"
+       type="number"
+       value="0.9448"
+       min="0"
+       max="100"
+       step="0.0001">
+
+<label>지역가입자 최저 건강보험료 (원)</label>
+<input id="minimumHealth"
+       type="number"
+       value="20160"
+       min="0"
+       step="10">
+
+<label>지역가입자 금융소득 기준 (만원)</label>
+<input id="regionalThreshold"
+       type="number"
+       value="1000"
+       min="0">
+
+<label>직장가입자 금융소득 기준 (만원)</label>
+<input id="employeeThreshold"
+       type="number"
+       value="2000"
+       min="0">
+
+<label>금융소득 종합과세 기준 (만원)</label>
+<input id="taxThreshold"
+       type="number"
+       value="2000"
+       min="0">
+
+<p class="muted">
+보험료율과 기준금액 변경 시 직원이 최신 법령을
+확인한 후 수정합니다. 설정은 새로고침하면 초기화됩니다.
+</p>
+
+</section>
+
+
+<section class="panel">
+
+<h2>예금 과세 기준</h2>
+
+<label>일반과세 소득세율 (%)</label>
+<input id="generalTax"
+       type="number"
+       min="0"
+       max="100"
+       step="0.01"
+       value="14">
+
+<label>조합원 저율과세 농특세율 (%)</label>
+<input id="memberTax"
+       type="number"
+       min="0"
+       max="100"
+       step="0.01"
+       value="1.4">
+
+<label>고소득 조합원 소득세율 (%)</label>
+<input id="highTax"
+       type="number"
+       min="0"
+       max="100"
+       step="0.01"
+       placeholder="지침 확인 후 입력">
+
+<label>고소득 조합원 농특세율 (%)</label>
+<input id="highRural"
+       type="number"
+       min="0"
+       max="100"
+       step="0.01"
+       placeholder="지침 확인 후 입력">
+
+<label>고소득 조합원 지방소득세</label>
+<select id="highLocal">
+  <option value="">미확인</option>
+  <option value="0.1">소득세의 10%</option>
+  <option value="0">미적용</option>
+</select>
+
+<label>
+<input type="checkbox" id="includeMemberIncome">
+저율과세 조합원 이자를 건보료 반영 대상으로 포함
+</label>
+
+<label>
+<input type="checkbox" id="includeHighIncome">
+고소득 조합원 이자를 건보료 반영 대상으로 포함
+</label>
+
+<p class="muted">
+세제 변경 및 지급연도별 적용 기준은
+중앙회 지침과 실제 전산을 확인합니다.
+</p>
+
+</section>
+
+</div>
+
+
+<div>
+
+<section class="panel">
+
+<h2>출자금 우대금리 운영 기준</h2>
+
+<table>
+<thead>
+<tr>
+  <th>출자금 합계</th>
+  <th>우대금리</th>
+  <th>적용 예금 한도</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+  <td>1천만원 이상</td>
+  <td>+0.1%p</td>
+  <td>5천만원</td>
+</tr>
+
+<tr>
+  <td>2천만원 이상</td>
+  <td>+0.2%p</td>
+  <td>1억원</td>
+</tr>
+
+<tr>
+  <td>3천만원 이상</td>
+  <td>+0.3%p</td>
+  <td>1억 5천만원</td>
+</tr>
+
+<tr>
+  <td>4천만원 이상</td>
+  <td>+0.4%p</td>
+  <td>1억 5천만원</td>
+</tr>
+
+<tr>
+  <td>5천만원 이상</td>
+  <td>+0.5%p</td>
+  <td>1억 5천만원</td>
+</tr>
+
+</tbody>
+</table>
+
+<div class="tip">
+우대금리는 적용 가능 한도 이내의 예금에만 적용하며,
+한도를 초과하는 금액은 기본금리로 계산합니다.
+</div>
+
+<p class="muted">
+첨부 개발서의 출자 우대 기준을 적용한 것으로,
+최신 조합 내부 규정과 대조가 필요합니다.
+</p>
+
+</section>
+
+
+<section class="panel">
+
+<h2>시스템 안내</h2>
+
+<p>
+현재 시스템은 직원용 모의 상담 도구입니다.
+</p>
+
+<p>
+모든 계산은 브라우저 내부에서 이루어지며
+별도의 고객정보 저장 서버를 사용하지 않습니다.
+</p>
+
+<div class="warning">
+공개 GitHub Pages 환경에서는 실제 고객정보,
+계좌정보, 내부 기밀자료를 사용하지 않습니다.
+</div>
+
+<button class="full" onclick="resetAll()">
+  전체 설정 초기화
+</button>
+
+</section>
+
+</div>
+
+</div>
+
+</div>
+
 </main>
 
 <div id="printArea"></div>
 
+<footer>
+춘천신협 스마트 수신 상담 시스템 V3.0<br>
+개발 검증판 · 금융소득 기준 모의 계산
+</footer>
+
+
 <script>
 "use strict";
 
+
+/* =====================================
+   1. 공통 함수
+===================================== */
+
 const $ = id => document.getElementById(id);
+
 const v = id => $(id).value;
+
 const n = id => Number(v(id)) || 0;
-const money = id => n(id)*10000;
+
+const money = id => Math.round(n(id)*10000);
+
 const empty = id => v(id).trim()==="";
-const won = x => Math.round(x).toLocaleString("ko-KR")+"원";
-const cut10 = x => Math.floor(x/10)*10;
-const line = (a,b) => `<div class="line"><span>${a}</span><b>${b}</b></div>`;
+
+const checked = id => $(id).checked;
+
+const won = x => Number.isFinite(x)
+  ? Math.round(x).toLocaleString("ko-KR")+"원"
+  : "확인 필요";
+
+const floor = x => Math.floor(x+0.00000001);
+
+const cut10 = x => floor(x/10)*10;
+
+const line = (a,b) => `
+  <div class="line">
+    <span>${a}</span>
+    <b>${b}</b>
+  </div>
+`;
+
 const tip = x => `<div class="tip">${x}</div>`;
+
 const warning = x => `<div class="warning">${x}</div>`;
 
-let state = null;
+const error = x => `<div class="error">${x}</div>`;
 
-const SHARE_RULES = [
-  {share:50000000,bonus:0.5,limit:150000000},
-  {share:40000000,bonus:0.4,limit:150000000},
-  {share:30000000,bonus:0.3,limit:150000000},
-  {share:20000000,bonus:0.2,limit:100000000},
-  {share:10000000,bonus:0.1,limit:50000000},
-  {share:0,bonus:0,limit:0}
-];
+const taxNames = {
+  general:"일반과세",
+  member:"조합원 저율과세",
+  memberHigh:"고소득 조합원",
+  free:"비과세종합저축"
+};
+
+const healthNames = {
+  regional:"지역가입자",
+  employee:"직장가입자",
+  dependent:"피부양자"
+};
+
+let consultState = null;
+
+let healthState = null;
+
+let insuranceState = null;
+
+function escapeHTML(value) {
+
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[c]);
+
+}
 
 function put(id,value) {
+
   $(id).value=value;
-  calculate();
+
+  calculateAll();
+
 }
 
-function tier(s) {
-  return SHARE_RULES.find(x=>s>=x.share);
+function openPage(id,button) {
+
+  document.querySelectorAll(".page").forEach(
+    x=>x.classList.remove("active")
+  );
+
+  document.querySelectorAll(".tabs button").forEach(
+    x=>x.classList.remove("active")
+  );
+
+  $(id).classList.add("active");
+
+  button.classList.add("active");
+
+  calculateAll();
+
 }
 
-function tax(i,type) {
-  if(type==="free") return 0;
-  if(type==="member") return cut10(i*0.014);
-  const income=cut10(i*0.14);
-  return income+cut10(income*0.1);
+function invalid(ids) {
+
+  return ids.some(id=>{
+
+    const e=$(id);
+
+    return !e.validity.valid;
+
+  });
+
 }
 
-function splitDeposit(p,rate,months,share) {
 
-  const rule=tier(share);
+/* =====================================
+   2. 출자금 우대 기준
+===================================== */
 
-  let available=empty("usedBonus")
+const SHARE_RULES = [
+
+  {share:50000000,bonus:0.5,limit:150000000},
+
+  {share:40000000,bonus:0.4,limit:150000000},
+
+  {share:30000000,bonus:0.3,limit:150000000},
+
+  {share:20000000,bonus:0.2,limit:100000000},
+
+  {share:10000000,bonus:0.1,limit:50000000},
+
+  {share:0,bonus:0,limit:0}
+
+];
+
+function getTier(share) {
+
+  return SHARE_RULES.find(x=>share>=x.share);
+
+}
+
+function getNextTier(share) {
+
+  return SHARE_RULES
+    .filter(x=>x.share>share)
+    .sort((a,b)=>a.share-b.share)[0];
+
+}
+
+
+/* =====================================
+   3. 이자 및 세금 계산
+===================================== */
+
+function calculateTax(interest,type) {
+
+  interest=Math.max(0,interest);
+
+  if(type==="free") {
+
+    return 0;
+
+  }
+
+  if(type==="member") {
+
+    return cut10(
+      interest*n("memberTax")/100
+    );
+
+  }
+
+  if(type==="memberHigh") {
+
+    if(
+      !checked("highMemberConfirmed") ||
+      empty("highTax") ||
+      empty("highRural") ||
+      empty("highLocal")
+    ) {
+
+      throw new Error(
+        "고소득 조합원 적용 세율을 먼저 확인하세요."
+      );
+
+    }
+
+    const income=cut10(
+      interest*n("highTax")/100
+    );
+
+    const local=cut10(
+      income*n("highLocal")
+    );
+
+    const rural=cut10(
+      interest*n("highRural")/100
+    );
+
+    return income+local+rural;
+
+  }
+
+  const income=cut10(
+    interest*n("generalTax")/100
+  );
+
+  const local=cut10(income*0.1);
+
+  return income+local;
+
+}
+
+function isHealthIncome(type) {
+
+  if(type==="general") return true;
+
+  if(type==="member") {
+    return checked("includeMemberIncome");
+  }
+
+  if(type==="memberHigh") {
+    return checked("includeHighIncome");
+  }
+
+  return false;
+
+}
+
+function splitDeposit(
+  principal,
+  rate,
+  months,
+  share
+) {
+
+  const tier=getTier(share);
+
+  let bonusRemain=empty("usedBonus")
     ? 0
-    : Math.max(0,rule.limit-money("usedBonus"));
+    : Math.max(
+        0,
+        tier.limit-money("usedBonus")
+      );
 
-  let remain=p;
+  let remain=principal;
+
   const parts=[];
 
   const selected=v("tax");
 
   function add(type,amount) {
+
+    amount=Math.max(0,Math.min(remain,amount));
+
     if(amount<=0) return;
 
-    const applied=Math.min(amount,available);
-    available-=applied;
-
-    const gross=Math.floor(
-      (amount*rate+applied*rule.bonus)*months/1200
+    const applied=Math.min(
+      amount,
+      bonusRemain
     );
 
-    const baseGross=Math.floor(amount*rate*months/1200);
-    const t=tax(gross,type);
+    bonusRemain-=applied;
+
+    const normal=amount-applied;
+
+    const gross=floor(
+      (
+        normal*rate+
+        applied*(rate+tier.bonus)
+      )*months/1200
+    );
+
+    const baseGross=floor(
+      amount*rate*months/1200
+    );
+
+    const tax=calculateTax(gross,type);
+
+    const generalTax=calculateTax(
+      gross,"general"
+    );
 
     parts.push({
-      type,amount,applied,gross,tax:t,
-      net:gross-t,
+
+      type,
+
+      amount,
+
+      applied,
+
+      normal,
+
+      gross,
+
+      tax,
+
+      net:gross-tax,
+
       bonus:gross-baseGross,
-      saving:tax(gross,"general")-t
+
+      saving:generalTax-tax,
+
+      financial:isHealthIncome(type)
+        ? gross:0,
+
+      taxableFinancial:type==="general"
+        ? gross:0
+
     });
 
     remain-=amount;
+
   }
 
   if(selected==="free" || selected==="both") {
-    add("free",Math.min(remain,money("freeLimit"),50000000));
+
+    add(
+      "free",
+      Math.min(
+        remain,
+        money("freeLimit"),
+        50000000
+      )
+    );
+
   }
 
   if(selected==="member" || selected==="both") {
-    add("member",Math.min(remain,money("memberLimit"),30000000));
+
+    add(
+      "member",
+      Math.min(
+        remain,
+        money("memberLimit"),
+        30000000
+      )
+    );
+
+  }
+
+  if(selected==="memberHigh") {
+
+    add(
+      "memberHigh",
+      Math.min(
+        remain,
+        money("memberLimit"),
+        30000000
+      )
+    );
+
   }
 
   add("general",remain);
 
-  const sum=key=>parts.reduce((a,b)=>a+b[key],0);
+  const sum=key=>parts.reduce(
+    (a,b)=>a+b[key],0
+  );
 
   return {
-    p,rule,parts,
+
+    principal,
+
+    tier,
+
+    parts,
+
     gross:sum("gross"),
+
     tax:sum("tax"),
+
     net:sum("net"),
+
     saving:sum("saving"),
+
     bonus:sum("bonus"),
+
     applied:sum("applied"),
-    financial:parts.filter(x=>x.type==="general")
-      .reduce((a,b)=>a+b.gross,0)
+
+    financial:sum("financial"),
+
+    taxableFinancial:sum("taxableFinancial")
+
   };
+
 }
 
-function calculateSaving(p,r,m) {
-  const principal=p*m;
-  const gross=Math.floor(p*r/1200*m*(m+1)/2);
+function calculateSaving(
+  payment,
+  rate,
+  months
+) {
+
+  const principal=payment*months;
+
+  const gross=floor(
+    payment*rate/1200*
+    months*(months+1)/2
+  );
+
+  const selected=v("tax");
 
   let type="general";
 
-  if(["free","both"].includes(v("tax")) &&
-     principal<=money("freeLimit")) type="free";
+  if(
+    ["free","both"].includes(selected) &&
+    principal<=money("freeLimit")
+  ) {
 
-  else if(["member","both"].includes(v("tax")) &&
-     principal<=money("memberLimit")) type="member";
+    type="free";
 
-  const t=tax(gross,type);
+  } else if(
+
+    ["member","both"].includes(selected) &&
+    principal<=money("memberLimit")
+
+  ) {
+
+    type="member";
+
+  } else if(
+
+    selected==="memberHigh" &&
+    principal<=money("memberLimit")
+
+  ) {
+
+    type="memberHigh";
+
+  }
+
+  const tax=calculateTax(gross,type);
 
   return {
-    p:principal,gross,tax:t,net:gross-t,
-    saving:tax(gross,"general")-t,
-    bonus:0,applied:0,parts:[],
-    rule:tier(0),
-    financial:type==="general"?gross:0
+
+    principal,
+
+    gross,
+
+    tax,
+
+    net:gross-tax,
+
+    saving:calculateTax(
+      gross,"general"
+    )-tax,
+
+    bonus:0,
+
+    applied:0,
+
+    tier:getTier(0),
+
+    parts:[],
+
+    financial:isHealthIncome(type)
+      ? gross:0,
+
+    taxableFinancial:type==="general"
+      ? gross:0
+
   };
+
 }
+
+
+/* =====================================
+   4. 건강보험료 계산
+
+   이자소득과 배당소득만 계산
+   근로·사업·연금·임대·재산 제외
+===================================== */
 
 function healthPremium(financial,type) {
 
-  const f=financial>10000000?financial:0;
-  const other=money("otherAssessed");
+  financial=Math.max(0,financial);
 
-  const base=type==="employee"
-    ? Math.max(0,f+other-20000000)
-    : f+other;
+  const HEALTH_RATE=n("healthRate")/100;
 
-  const raw=base*n("healthRate")/100/12;
+  const CARE_INCOME_RATE=
+    n("careIncomeRate")/100;
 
-  const health=type==="employee"
-    ? raw
-    : Math.max(20160,raw);
+  const MINIMUM_HEALTH=n("minimumHealth");
 
-  const care=health*n("careRate")/100;
+  const REGIONAL_LIMIT=
+    money("regionalThreshold");
 
-  return {health,care,total:health+care};
+  const EMPLOYEE_LIMIT=
+    money("employeeThreshold");
+
+  let base=0;
+
+  let health=0;
+
+  if(type==="employee") {
+
+    // 직장가입자:
+    // 금융소득 2천만원 초과분
+
+    base=Math.max(
+      0,
+      financial-EMPLOYEE_LIMIT
+    );
+
+    health=cut10(
+      base*HEALTH_RATE/12
+    );
+
+  } else {
+
+    // 지역가입자:
+    // 금융소득 1천만원 초과 시 전액 반영
+
+    base=financial>REGIONAL_LIMIT
+      ? financial:0;
+
+    health=Math.max(
+
+      MINIMUM_HEALTH,
+
+      cut10(base*HEALTH_RATE/12)
+
+    );
+
+  }
+
+  // 장기요양보험료:
+  // 건강보험료 × 장기요양보험료율 ÷ 건강보험료율
+
+  const careRatio=HEALTH_RATE>0
+    ? CARE_INCOME_RATE/HEALTH_RATE:0;
+
+  const care=cut10(
+    health*careRatio
+  );
+
+  return {
+
+    base,
+
+    health,
+
+    care,
+
+    total:health+care,
+
+    annual:(health+care)*12
+
+  };
+
 }
 
-function calculateHealth(financial) {
+function healthComparison(
+  before,
+  additional,
+  type
+) {
+
+  const after=before+additional;
+
+  const oldPremium=healthPremium(
+    before,type
+  );
+
+  const newPremium=healthPremium(
+    after,type
+  );
+
+  const increase=
+    newPremium.total-oldPremium.total;
+
+  return {
+
+    before,
+
+    additional,
+
+    after,
+
+    type,
+
+    oldPremium,
+
+    newPremium,
+
+    increase,
+
+    annualIncrease:increase*12
+
+  };
+
+}
+
+function taxStatus(financial) {
+
+  const threshold=money("taxThreshold");
+
+  if(financial>threshold) {
+
+    return warning(
+
+      "금융소득 종합과세 기준 초과<br>"+
+      "기준 초과금액: "+
+      won(financial-threshold)+
+      "<br>실제 종합소득세는 별도 확인이 필요합니다."
+
+    );
+
+  }
+
+  return tip(
+
+    "금융소득 종합과세 기준까지 "+
+    won(threshold-financial)+
+    " 남아 있습니다."
+
+  );
+
+}
+
+function renderHealth(h,taxIncome) {
+
+  let output="";
+
+  const dependent=h.type==="dependent";
+
+  output+=`<div class="hero">
+
+    <small>
+      ${dependent
+        ?"지역가입자 전환 가정 월 보험료"
+        :"금융소득 기준 월 예상 보험료"}
+    </small>
+
+    <strong>${won(h.newPremium.total)}</strong>
+
+  </div>`;
+
+  output+=line(
+    "기존 연 금융소득",
+    won(h.before)
+  );
+
+  output+=line(
+    "추가 이자·배당소득",
+    won(h.additional)
+  );
+
+  output+=line(
+    "합산 금융소득",
+    won(h.after)
+  );
+
+  output+=line(
+    "보험료 반영 소득",
+    won(h.newPremium.base)
+  );
+
+  output+=line(
+    "월 건강보험료",
+    won(h.newPremium.health)
+  );
+
+  output+=line(
+    "월 장기요양보험료",
+    won(h.newPremium.care)
+  );
+
+  output+=line(
+    "월 보험료 합계",
+    won(h.newPremium.total)
+  );
+
+  output+=line(
+    "연간 보험료 합계",
+    won(h.newPremium.annual)
+  );
+
+  if(!dependent) {
+
+    output+=line(
+      "기존 월 보험료",
+      won(h.oldPremium.total)
+    );
+
+    output+=line(
+      "가입 후 월 증가액",
+      won(h.increase)
+    );
+
+    output+=line(
+      "가입 후 연 증가액",
+      won(h.annualIncrease)
+    );
+
+  } else {
+
+    output+=warning(
+
+      "피부양자 자격 상실을 확정하는 계산이 아닙니다. "+
+      "지역가입자로 단독 전환되었다고 가정한 "+
+      "금융소득 기준 보험료입니다."
+
+    );
+
+  }
+
+  if(h.type==="employee") {
+
+    const threshold=money("employeeThreshold");
+
+    if(h.after>threshold) {
+
+      output+=warning(
+        "직장가입자 금융소득 기준 초과: "+
+        "2천만원 초과분을 반영한 모의 계산입니다."
+      );
+
+    } else {
+
+      output+=tip(
+
+        "이자·배당소득만 고려할 경우 "+
+        "추가 보험료 부과 기준까지 "+
+        won(threshold-h.after)+
+        " 남아 있습니다."
+
+      );
+
+    }
+
+  } else {
+
+    const threshold=money("regionalThreshold");
+
+    if(h.after>threshold) {
+
+      output+=warning(
+
+        "지역가입자 금융소득 1천만원 기준 초과: "+
+        "초과금액만이 아니라 반영 대상 금융소득 "+
+        "전액을 기준으로 계산합니다."
+
+      );
+
+    } else {
+
+      output+=tip(
+
+        "지역가입자 금융소득 기준까지 "+
+        won(threshold-h.after)+
+        " 남아 있습니다."
+
+      );
+
+    }
+
+  }
+
+  if(Number.isFinite(taxIncome)) {
+
+    output+=line(
+      "종합과세 대상 금융소득",
+      won(taxIncome)
+    );
+
+    output+=taxStatus(taxIncome);
+
+  }
+
+  output+=`<p class="muted">
+
+    ${n("baseYear")}년 설정 요율 기준입니다.
+    이자·배당소득 이외의 소득과 재산, 세대 합산,
+    보험료 상한 및 경감은 반영하지 않습니다.
+    실제 국민건강보험공단의 고지액과 다를 수 있습니다.
+
+  </p>`;
+
+  return output;
+
+}
+
+function calculateHealthPage() {
+
+  healthState=null;
+
+  if(invalid([
+
+    "healthIncome",
+
+    "additionalIncome",
+
+    "separateTaxIncome",
+
+    "additionalTaxIncome",
+
+    "healthRate",
+
+    "careIncomeRate",
+
+    "minimumHealth",
+
+    "regionalThreshold",
+
+    "employeeThreshold",
+
+    "taxThreshold"
+
+  ])) {
+
+    $("healthResult").innerHTML=
+      error("건강보험료 입력값을 확인하세요.");
+
+    $("healthTable").innerHTML="";
+
+    return;
+
+  }
+
+  if(empty("healthIncome")) {
+
+    $("healthResult").innerHTML=
+      warning("기존 연 금융소득을 입력하세요.");
+
+    $("healthTable").innerHTML="";
+
+    return;
+
+  }
+
+  const before=money("healthIncome");
+
+  const additional=money("additionalIncome");
 
   const type=v("healthType");
 
-  if(empty("otherIncome")) {
-    return {
-      known:false,
-      html:warning("기존 금융소득을 확인하면 건보료 증가액을 계산할 수 있습니다.")
-    };
+  const taxBefore=empty("separateTaxIncome")
+    ? before
+    : money("separateTaxIncome");
+
+  const taxAdditional=empty("additionalTaxIncome")
+    ? additional
+    : money("additionalTaxIncome");
+
+  const taxIncome=taxBefore+taxAdditional;
+
+  const h=healthComparison(
+    before,
+    additional,
+    type
+  );
+
+  let output=renderHealth(h,taxIncome);
+
+  if(empty("separateTaxIncome")) {
+
+    output+=`<p class="muted">
+      기존 금융소득을 종합과세 대상 소득과
+      동일하다고 가정했습니다.
+    </p>`;
+
   }
 
-  const before=money("otherIncome");
+  $("healthResult").innerHTML=output;
 
-  const extra=$("includeInterest").checked
-    ? financial:0;
+  healthState={h,taxIncome};
 
-  const after=before+extra;
+  const careRatio=n("healthRate")>0
+    ? n("careIncomeRate")/n("healthRate")*100
+    : 0;
 
-  const oldP=healthPremium(before,type);
-  const newP=healthPremium(after,type);
+  $("healthCriteria").innerHTML=
 
-  const increase=Math.max(0,newP.total-oldP.total);
+    line("적용 요율 기준연도",n("baseYear")+"년")
 
-  let out=line("합산 금융소득",won(after));
+    +line("건강보험료율",n("healthRate")+"%")
 
-  if(type==="dependent") {
-    out+=warning(
-      "피부양자 자격은 소득과 재산 요건을 함께 확인해야 합니다. 아래 금액은 단독 지역가입자 전환을 가정한 참고값입니다."
+    +line(
+      "소득 대비 장기요양보험료율",
+      n("careIncomeRate")+"%"
+    )
+
+    +line(
+      "건보료 대비 장기요양보험료 비율",
+      careRatio.toFixed(2)+"%"
+    )
+
+    +line(
+      "지역가입자 최저 건강보험료",
+      won(n("minimumHealth"))
+    )
+
+    +line(
+      "지역가입자 금융소득 기준",
+      won(money("regionalThreshold"))
+    )
+
+    +line(
+      "직장가입자 추가 부과 기준",
+      won(money("employeeThreshold"))
+    )
+
+    +line(
+      "금융소득 종합과세 기준",
+      won(money("taxThreshold"))
     );
-  }
 
-  out+=line("월 건강보험료",won(newP.health));
-  out+=line("월 장기요양보험료",won(newP.care));
-  out+=line("월 보험료 합계",won(newP.total));
-  out+=line("연 보험료 합계",won(newP.total*12));
+  const examples=[
 
-  if(type!=="dependent") {
-    out+=line("기존 대비 월 증가",won(increase));
-    out+=line("기존 대비 연 증가",won(increase*12));
-  }
+    5000000,
 
-  if(after>10000000) {
-    out+=warning("건보료 금융소득 1천만원 기준 초과");
-  } else {
-    out+=tip("1천만원 기준까지 "+won(10000000-after)+" 남았습니다.");
-  }
+    10000000,
 
-  if(!empty("taxableIncome")) {
-    const taxable=money("taxableIncome")+extra;
+    10010000,
 
-    out+=line("종합과세 대상 금융소득",won(taxable));
+    12000000,
 
-    out+=taxable>20000000
-      ? warning("금융소득 종합과세 기준 초과: 종합소득세 확인 필요")
-      : tip("종합과세 기준까지 "+won(20000000-taxable)+" 남았습니다.");
-  }
+    15000000,
 
-  out+=`<small>
-    조합원 저율과세 이자 및 출자 배당의 건보료 반영은
-    별도 확인이 필요합니다. 이미 받은 배당 중 반영 대상 금액은
-    기존 금융소득에 포함하여 입력하세요.
-  </small>`;
+    20000000,
 
-  return {
-    known:true,before,after,increase,
-    total:newP.total,type,html:out
-  };
+    20010000,
+
+    30000000,
+
+    50000000
+
+  ];
+
+  $("healthTable").innerHTML=`
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>연 금융소득</th>
+
+          <th>월 보험료</th>
+
+          <th>연 보험료</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        ${examples.map(income=>{
+
+          const p=healthPremium(income,type);
+
+          return `
+
+            <tr>
+
+              <td>
+                ${(income/10000).toLocaleString("ko-KR")}만원
+              </td>
+
+              <td>${won(p.total)}</td>
+
+              <td>${won(p.annual)}</td>
+
+            </tr>
+
+          `;
+
+        }).join("")}
+
+      </tbody>
+
+    </table>
+
+    <p class="muted">
+      건강보험료와 장기요양보험료를 합산한 금액입니다.
+      피부양자는 지역가입자로 전환된 경우를 가정합니다.
+    </p>
+
+  `;
+
 }
 
-function insuranceCompare(rate) {
+
+/* =====================================
+   5. 신규 출자 효과 비교
+===================================== */
+
+function calculateShareEffect(
+  principal,
+  rate,
+  existing,
+  added
+) {
+
+  const share=existing+added;
+
+  const currentTier=getTier(share);
+
+  const nextTier=getNextTier(share);
+
+  let proposedShare=added;
+
+  let autoSuggestion=false;
+
+  if(added===0 && nextTier) {
+
+    proposedShare=nextTier.share-existing;
+
+    autoSuggestion=true;
+
+  }
+
+  const totalFund=principal+proposedShare;
+
+  const alternativeShare=
+    existing+proposedShare;
+
+  const optionA=splitDeposit(
+    totalFund,
+    rate,
+    12,
+    existing
+  );
+
+  const optionB=splitDeposit(
+    principal,
+    rate,
+    12,
+    alternativeShare
+  );
+
+  const dividend=floor(
+
+    proposedShare*
+    n("dividendRate")/100
+
+  );
+
+  const beforeDividend=optionA.gross;
+
+  const afterDividend=
+    optionB.gross+dividend;
+
+  const difference=
+    afterDividend-beforeDividend;
+
+  let output="";
+
+  output+=line(
+    "현재 출자금 합계",
+    won(share)
+  );
+
+  output+=line(
+    "현재 출자 우대금리",
+    "+"+currentTier.bonus.toFixed(1)+"%p"
+  );
+
+  output+=line(
+    "우대 적용 예금 한도",
+    won(currentTier.limit)
+  );
+
+  if(empty("usedBonus")) {
+
+    output+=warning(
+
+      "기존 우대금리 사용액이 확인되지 않아 "+
+      "추가 우대이자는 반영하지 않았습니다. "+
+      "사용액이 없다면 상세 조건에 0을 입력하세요."
+
+    );
+
+  }
+
+  if(nextTier) {
+
+    output+=tip(
+
+      "출자금 "+won(nextTier.share-share)+
+      " 추가 시 +"+
+      nextTier.bonus.toFixed(1)+
+      "%p 우대 구간에 진입합니다."
+
+    );
+
+  }
+
+  if(proposedShare>0) {
+
+    output+=`<h3>
+
+      ${autoSuggestion
+        ?"다음 출자 구간 자동 비교"
+        :"추가 출자 수익 비교"}
+
+    </h3>`;
+
+    output+=line(
+      "비교할 추가 출자금",
+      won(proposedShare)
+    );
+
+    output+=line(
+      "동일한 전체 신규 자금",
+      won(totalFund)
+    );
+
+    output+=line(
+      "A안: 전액 예금 연 세전 이자",
+      won(beforeDividend)
+    );
+
+    output+=line(
+      "B안: 예금 연 세전 이자",
+      won(optionB.gross)
+    );
+
+    output+=line(
+      "B안: 신규 출자 예상 배당",
+      won(dividend)
+    );
+
+    output+=line(
+      "B안: 합산 연 세전 수익",
+      won(afterDividend)
+    );
+
+    output+=line(
+      "출자 선택 시 연간 세전 수익 차이",
+      won(difference)
+    );
+
+    if(difference>0) {
+
+      output+=tip(
+
+        "입력한 조건에서는 추가 출자 방식의 "+
+        "세전 예상 수익이 "+
+        won(difference)+
+        " 더 높습니다. "+
+        "세금과 자금 환급 조건도 함께 비교하세요."
+
+      );
+
+    } else {
+
+      output+=tip(
+
+        "입력한 조건에서는 전액 예금 방식이 "+
+        "세전 수익 면에서 같거나 더 유리합니다. "+
+        "출자 가입을 수익만으로 권유하지 않습니다."
+
+      );
+
+    }
+
+  }
+
+  output+=warning(
+
+    "배당은 결산 결과와 총회 의결에 따라 "+
+    "달라질 수 있습니다. 출자금은 예금자보호 "+
+    "대상이 아니며 탈퇴 및 환급에 제한이 "+
+    "있을 수 있습니다. 비교 결과는 1년간 "+
+    "보유하는 세전 모의 계산입니다."
+
+  );
+
+  return {
+
+    output,
+
+    difference,
+
+    proposedShare,
+
+    dividend,
+
+    optionA,
+
+    optionB
+
+  };
+
+}
+
+
+/* =====================================
+   6. 간편 상담 계산
+===================================== */
+
+function calculateConsult() {
+
+  consultState=null;
+
+  [
+
+    "basicResult",
+
+    "guideResult",
+
+    "shareResult",
+
+    "consultHealthResult"
+
+  ].forEach(id=>$(id).innerHTML="");
+
+  try {
+
+    if(invalid([
+
+      "amount",
+
+      "rate",
+
+      "share",
+
+      "newShare",
+
+      "memberLimit",
+
+      "freeLimit",
+
+      "usedBonus",
+
+      "dividendRate",
+
+      "consultIncome",
+
+      "generalTax",
+
+      "memberTax",
+
+      "highTax",
+
+      "highRural"
+
+    ])) {
+
+      throw new Error(
+        "금액 및 금리의 입력 범위를 확인하세요."
+      );
+
+    }
+
+    const p=money("amount");
+
+    const rate=n("rate");
+
+    const months=n("months");
+
+    const existing=money("share");
+
+    const added=money("newShare");
+
+    const share=existing+added;
+
+    const deposit=v("product")==="deposit";
+
+    $("amountLabel").textContent=deposit
+
+      ?"예치금액 (만원)"
+
+      :"매월 적금 납입액 (만원)";
+
+    if(p<=0 || empty("rate")) {
+
+      throw new Error(
+        "예치금액 및 금리를 입력하세요."
+      );
+
+    }
+
+    const a=deposit
+
+      ?splitDeposit(
+        p,rate,months,share
+      )
+
+      :calculateSaving(
+        p,rate,months
+      );
+
+    let output=`
+
+      <div class="hero">
+
+        <small>만기 예상 수령액</small>
+
+        <strong>
+          ${won(a.principal+a.net)}
+        </strong>
+
+      </div>
+
+    `;
+
+    output+=line(
+      "예·적금 원금",
+      won(a.principal)
+    );
+
+    output+=line(
+      "세전 이자",
+      won(a.gross)
+    );
+
+    output+=line(
+      "예상 세금",
+      won(a.tax)
+    );
+
+    output+=line(
+      "세후 이자",
+      won(a.net)
+    );
+
+    output+=line(
+      "월평균 환산 이자",
+      won(a.net/months)
+    );
+
+    output+=line(
+      "일반과세 대비 절세액",
+      won(a.saving)
+    );
+
+    if(deposit) {
+
+      output+=line(
+        "출자 우대 추가이자",
+        won(a.bonus)
+      );
+
+      output+=line(
+        "우대 적용 예금액",
+        won(a.applied)
+      );
+
+      output+=line(
+        "기본금리 적용 예금액",
+        won(p-a.applied)
+      );
+
+      output+=`
+
+        <div class="bar">
+
+          ${a.applied>0?`
+
+            <div class="bonusBar"
+                 style="width:${a.applied/p*100}%">
+
+              ${(rate+a.tier.bonus).toFixed(2)}%
+
+            </div>
+
+          `:""}
+
+          ${p>a.applied?`
+
+            <div class="normalBar"
+                 style="width:${(p-a.applied)/p*100}%">
+
+              ${rate.toFixed(2)}%
+
+            </div>
+
+          `:""}
+
+        </div>
+
+      `;
+
+      output+=`
+
+        <table>
+
+          <thead>
+
+            <tr>
+
+              <th>과세 구분</th>
+
+              <th>원금</th>
+
+              <th>세후 이자</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            ${a.parts.map(part=>`
+
+              <tr>
+
+                <td>
+                  ${taxNames[part.type]}
+                </td>
+
+                <td>
+                  ${won(part.amount)}
+                </td>
+
+                <td>
+                  ${won(part.net)}
+                </td>
+
+              </tr>
+
+            `).join("")}
+
+          </tbody>
+
+        </table>
+
+      `;
+
+    }
+
+    const selected=v("tax");
+
+    if(
+
+      ["member","memberHigh","both"]
+        .includes(selected) &&
+      empty("memberLimit")
+
+    ) {
+
+      output+=warning(
+
+        "조합원 예탁금 잔여 한도를 확인하세요. "+
+        "미확인 금액은 일반과세로 계산합니다."
+
+      );
+
+    }
+
+    if(
+
+      ["free","both"].includes(selected) &&
+      empty("freeLimit")
+
+    ) {
+
+      output+=warning(
+
+        "비과세종합저축 잔여 한도를 확인하세요."
+
+      );
+
+    }
+
+    if(
+
+      deposit &&
+      share>=10000000 &&
+      empty("usedBonus")
+
+    ) {
+
+      output+=warning(
+
+        "우대금리 잔여 한도 미확인 상태입니다. "+
+        "기존 우대 적용 예금이 없으면 "+
+        "상세 조건에 0을 입력하세요."
+
+      );
+
+    }
+
+    $("basicResult").innerHTML=output;
+
+    const guides=[];
+
+    if(a.saving>0) {
+
+      guides.push(
+
+        "절세 혜택 안내: 일반과세로 가입하는 경우보다 "+
+        won(a.saving)+
+        "의 세금을 절감할 수 있습니다."
+
+      );
+
+    } else {
+
+      guides.push(
+
+        "조합원 예탁금과 비과세종합저축의 "+
+        "가입 자격 및 잔여 한도를 확인하세요."
+
+      );
+
+    }
+
+    const nextTier=getNextTier(share);
+
+    if(deposit && nextTier) {
+
+      guides.push(
+
+        "출자금 "+won(nextTier.share-share)+
+        " 추가 시 다음 우대금리 구간에 "+
+        "진입할 수 있습니다. 동일 자금 기준의 "+
+        "수익과 환급 조건을 비교하세요."
+
+      );
+
+    }
+
+    let health=null;
+
+    if(
+
+      !empty("consultIncome") &&
+      v("consultHealthType")!=="unknown"
+
+    ) {
+
+      const extraDividend=
+        checked("includeNewDividend")
+
+        ?floor(added*n("dividendRate")/100)
+
+        :0;
+
+      const additional=
+        a.financial+extraDividend;
+
+      health=healthComparison(
+
+        money("consultIncome"),
+
+        additional,
+
+        v("consultHealthType")
+
+      );
+
+      const assumedTaxIncome=
+
+        money("consultIncome")+
+
+        a.taxableFinancial+
+
+        extraDividend;
+
+      $("consultHealthResult").innerHTML=
+
+        renderHealth(
+          health,
+          assumedTaxIncome
+        )
+
+        +`<p class="muted">
+
+          기존 금융소득과 선택한 배당금이
+          종합과세 대상이라고 가정합니다.
+          배당금은 실제 지급연도가 같은 경우만
+          합산해야 합니다.
+
+        </p>`;
+
+      if(
+
+        health.type!=="employee" &&
+
+        health.before<=money("regionalThreshold") &&
+
+        health.after>money("regionalThreshold")
+
+      ) {
+
+        guides.unshift(
+
+          "금융소득 1천만원 기준을 넘을 수 있습니다. "+
+          "건강보험료 부담과 절세 가능한 상품을 "+
+          "함께 검토하세요."
+
+        );
+
+      }
+
+      if(
+
+        health.type!=="dependent" &&
+
+        health.annualIncrease>0
+
+      ) {
+
+        guides.unshift(
+
+          "금융소득 증가에 따른 연간 예상 "+
+          "보험료 부담은 "+
+          won(health.annualIncrease)+
+          "입니다."
+
+        );
+
+      }
+
+      if(
+
+        assumedTaxIncome>money("taxThreshold")
+
+      ) {
+
+        guides.unshift(
+
+          "종합과세 대상 금융소득이 "+
+          "2천만원을 초과하는지 확인하고 "+
+          "세제 조건을 함께 설명하세요."
+
+        );
+
+      }
+
+    } else {
+
+      $("consultHealthResult").innerHTML=
+
+        tip(
+
+          "건강보험 유형과 기존 연간 이자·배당소득을 "+
+          "입력하면 보험료 영향을 자동 계산합니다."
+
+        );
+
+    }
+
+    const purpose=v("purpose");
+
+    if(purpose==="long") {
+
+      guides.push(
+
+        "장기 여유자금 상담: 뉴보너스 저축공제와 "+
+        "예금 재예치의 10년 수령액을 비교하세요. "+
+        "비과세 요건과 중도해지 위험도 확인합니다."
+
+      );
+
+    } else if(purpose==="monthly") {
+
+      guides.push(
+
+        "매월 생활비 상담: 바로받는 연금공제의 "+
+        "실제 월 수령액과 원금 반환 조건을 "+
+        "가입설계서에서 확인하세요."
+
+      );
+
+    } else if(purpose==="short") {
+
+      guides.push(
+
+        "단기 자금 사용 예정: 장기 공제보다 "+
+        "예금 만기 분산과 유동성 확보를 "+
+        "우선 검토하세요."
+
+      );
+
+    } else if(purpose==="tax") {
+
+      guides.push(
+
+        "절세 관심 고객: 금융소득 종합과세 및 "+
+        "건강보험료 반영 여부를 확인한 뒤 "+
+        "고객에게 맞는 상품을 비교하세요."
+
+      );
+
+    } else {
+
+      guides.push(
+
+        "추가 질문: 이 자금은 언제쯤 사용하실 "+
+        "계획인가요? 사용 시점에 따라 "+
+        "예금과 공제 상담 방향을 결정합니다."
+
+      );
+
+    }
+
+    $("guideResult").innerHTML=
+
+      guides.map((g,i)=>
+
+        tip(
+          "<b>"+(i+1)+".</b> "+g
+        )
+
+      ).join("");
+
+    let shareEffect=null;
+
+    if(deposit) {
+
+      shareEffect=calculateShareEffect(
+
+        p,
+
+        rate,
+
+        existing,
+
+        added
+
+      );
+
+      $("shareResult").innerHTML=
+
+        shareEffect.output;
+
+    } else {
+
+      $("shareResult").innerHTML=
+
+        tip(
+
+          "정기적금에는 출자 우대금리를 "+
+          "적용하지 않습니다."
+
+        );
+
+    }
+
+    consultState={
+
+      a,
+
+      p,
+
+      rate,
+
+      months,
+
+      share,
+
+      added,
+
+      existing,
+
+      deposit,
+
+      health,
+
+      guides,
+
+      shareEffect
+
+    };
+
+  } catch(e) {
+
+    [
+
+      "basicResult",
+
+      "guideResult",
+
+      "shareResult",
+
+      "consultHealthResult"
+
+    ].forEach(id=>$(id).innerHTML="");
+
+    $("basicResult").innerHTML=
+
+      error(escapeHTML(e.message));
+
+    consultState=null;
+
+  }
+
+}
+
+
+/* =====================================
+   7. 공제상품 10년 비교
+===================================== */
+
+function calculateInsurance() {
+
+  insuranceState=null;
+
+  if(invalid([
+
+    "insuranceAmount",
+
+    "compareRate",
+
+    "refundRate",
+
+    "pensionMonthly",
+
+    "existingInsurance",
+
+    "publicRate",
+
+    "bonusRate"
+
+  ])) {
+
+    $("insuranceResult").innerHTML=
+
+      error("공제 비교 입력값을 확인하세요.");
+
+    $("modelResult").innerHTML="";
+
+    return;
+
+  }
 
   const p=money("insuranceAmount");
 
+  const rate=n("compareRate");
+
+  const scenario=v("scenario");
+
+  if(p<=0 || empty("compareRate")) {
+
+    $("insuranceResult").innerHTML=
+
+      warning("비교금액과 예금금리를 입력하세요.");
+
+    $("modelResult").innerHTML="";
+
+    return;
+
+  }
+
   let balance=p;
 
+  let totalTax=0;
+
+  const yearly=[];
+
   for(let i=0;i<10;i++) {
-    const interest=Math.floor(balance*rate/100);
-    balance+=interest-tax(interest,"general");
-  }
 
-  const refund=empty("refund")
-    ? null
-    : Math.floor(p*n("refund")/100);
+    let yearRate=rate;
 
-  let output=line("10년 일반과세 예금 재예치",won(balance));
+    if(scenario==="gradual") {
 
-  output+=line("뉴보너스 설계서 만기환급금",
-    refund===null?"설계서 확인 필요":won(refund));
+      yearRate-=i*0.25;
 
-  output+=line("연금공제 월 수령액",
-    empty("pensionMonthly")?"설계서 확인 필요":won(n("pensionMonthly")));
-
-  output+=`<small>
-    예금금리 10년 유지 가정. 건보료 및 공제 세금 제외.
-    매월 연금 수령액과 만기금은 지급 시점이 다릅니다.
-  </small>`;
-
-  $("modelResult").innerHTML=empty("bonusRate")
-    ? warning("해당 상품의 초년도 보너스이율 확인 필요")
-    : line("사업비 차감 전 이론적 적립률",
-      ((1+(n("publicRate")+n("bonusRate"))/100)
-       *Math.pow(1+n("publicRate")/100,9)*100).toFixed(2)+"%");
-
-  return output;
-}
-
-function calculate() {
-
-  state=null;
-
-  const invalid=[...document.querySelectorAll("input[type=number]")]
-    .some(e=>!e.validity.valid);
-
-  if(invalid) {
-    $("result").innerHTML=warning("입력값의 허용 범위를 확인하세요.");
-    ["guide","shareResult","healthResult","insuranceResult",
-     "modelResult"].forEach(id=>$(id).innerHTML="");
-    return;
-  }
-
-  const p=money("amount");
-  const r=n("rate");
-  const m=n("months");
-  const existing=money("share");
-  const added=money("newShare");
-  const share=existing+added;
-
-  if(p<=0 || m<1 || !Number.isInteger(m)) {
-    $("result").innerHTML=warning("금액 및 가입 기간을 확인하세요.");
-    ["guide","shareResult","healthResult","insuranceResult",
-     "modelResult"].forEach(id=>$(id).innerHTML="");
-    return;
-  }
-
-  const deposit=v("product")==="deposit";
-
-  const a=deposit
-    ? splitDeposit(p,r,m,share)
-    : calculateSaving(p,r,m);
-
-  let output=`<div class="hero">
-    <small>만기 예상 수령액</small>
-    <strong>${won(a.p+a.net)}</strong>
-  </div>`;
-
-  output+=line("예·적금 원금",won(a.p));
-  output+=line("세전 이자",won(a.gross));
-  output+=line("세금",won(a.tax));
-  output+=line("세후 이자",won(a.net));
-  output+=line("일반과세 대비 절세액",won(a.saving));
-  output+=line("출자 우대 추가 이자 (세전)",won(a.bonus));
-
-  if(deposit) {
-    output+=line("우대금리 적용 금액",won(a.applied));
-    output+=line("우대 적용 금리",(r+a.rule.bonus).toFixed(2)+"%");
-    output+=line("기본금리 적용 금액",won(p-a.applied));
-  }
-
-  if(deposit && a.parts.length) {
-    const names={
-      general:"일반과세",
-      member:"저율과세",
-      free:"비과세종합저축"
-    };
-
-    output+=`<table>
-      <tr><th>구분</th><th>원금</th><th>세후 이자</th></tr>
-      ${a.parts.map(x=>`<tr>
-        <td>${names[x.type]}</td>
-        <td>${won(x.amount)}</td>
-        <td>${won(x.net)}</td>
-      </tr>`).join("")}
-    </table>`;
-  }
-
-  if(deposit && share>=10000000 && empty("usedBonus")) {
-    output+=warning("기존 우대 사용액 미확인: 한도 확인 후 입력하면 우대금리가 적용됩니다.");
-  }
-
-  if(v("tax")!=="general" &&
-     (empty("memberLimit") || empty("freeLimit"))) {
-    output+=tip("미확인 절세 한도는 0원으로 처리합니다.");
-  }
-
-  $("result").innerHTML=output;
-
-  const h=calculateHealth(a.financial);
-  $("healthResult").innerHTML=h.html;
-
-  const guides=[];
-
-  if(v("tax")==="general") {
-    guides.push("조합원 저율과세 또는 비과세종합저축 가입 자격과 남은 한도를 확인하세요.");
-  }
-
-  if(deposit && share<50000000) {
-    const next=SHARE_RULES
-      .filter(x=>x.share>share)
-      .sort((a,b)=>a.share-b.share)[0];
-
-    if(next) {
-      guides.push("출자금 "+won(next.share-share)
-      +" 추가 시 우대 +"+next.bonus.toFixed(1)
-      +"%p 구간 진입 가능. 같은 자금 기준의 수익과 환급 제한을 비교하세요.");
     }
-  }
 
-  if(h.known && h.after>10000000) {
-    guides.push("금융소득에 따른 건강보험료 영향을 확인하고 실제 남는 수익을 설명하세요.");
-  }
+    if(scenario==="once" && i>0) {
 
-  if(v("purpose")==="long") {
-    guides.push("10년 이상 여유자금이라면 뉴보너스 저축공제와 예금 재예치 수익을 비교하세요.");
-  }
+      yearRate-=0.5;
 
-  if(v("purpose")==="monthly") {
-    guides.push("생활비 확보가 목적이므로 바로받는 연금공제의 실제 월 수령액과 유동성을 확인하세요.");
-  }
+    }
 
-  if(v("purpose")==="short") {
-    guides.push("가까운 시일 내 필요한 자금이므로 장기 공제보다 유동성 확보를 우선 설명하세요.");
-  }
+    yearRate=Math.max(0,yearRate);
 
-  if(v("purpose")==="unknown") {
-    guides.push("이 자금은 언제쯤 사용하실 계획인가요? 고객에게 먼저 확인하세요.");
-  }
-
-  if(!h.known) {
-    guides.push("다른 금융기관의 연간 이자·배당소득을 확인하면 건보료 영향을 비교할 수 있습니다.");
-  }
-
-  $("guide").innerHTML=guides.map(tip).join("");
-
-  let shareHTML="";
-
-  if(deposit) {
-
-    // 동일한 전체 자금:
-    // A안 = 예금 + 추가 출자 예정 금액을 모두 예금
-    // B안 = 입력한 예금 + 추가 출자
-    // 기존 출자금은 양쪽에 동일하게 보유
-
-    const baseline=splitDeposit(p+added,r,m,existing);
-    const proposed=a;
-
-    const expectedDividend=added*n("dividend")/100;
-
-    const annualA=splitDeposit(p+added,r,12,existing);
-    const annualB=splitDeposit(p,r,12,share);
-
-    const difference=annualB.gross+expectedDividend-annualA.gross;
-
-    shareHTML=line("비교 전체 신규 자금",won(p+added));
-
-    shareHTML+=line("A안: 전액 예금 연 세전 이자",won(annualA.gross));
-
-    shareHTML+=line("B안: 예금 연 세전 이자",won(annualB.gross));
-
-    shareHTML+=line("B안: 신규 출자 예상 연 배당",won(expectedDividend));
-
-    shareHTML+=line("B안의 연간 세전 수익 차이",won(difference));
-
-    shareHTML+=warning(
-      "1년 내내 보유 및 입력금리 유지 가정입니다. 배당은 확정되지 않으며 출자금은 예금자보호 대상이 아닙니다. 세후 수익과 환급 제한을 별도로 확인하세요."
+    const gross=floor(
+      balance*yearRate/100
     );
 
-  } else {
-    shareHTML=tip("정기적금은 출자 우대 적용 대상에서 제외합니다.");
+    const tax=calculateTax(
+      gross,"general"
+    );
+
+    const net=gross-tax;
+
+    totalTax+=tax;
+
+    balance+=net;
+
+    yearly.push({
+
+      year:i+1,
+
+      rate:yearRate,
+
+      net,
+
+      balance
+
+    });
+
   }
 
-  $("shareResult").innerHTML=shareHTML;
+  const refund=empty("refundRate")
 
-  const insuranceHTML=insuranceCompare(r);
-  $("insuranceResult").innerHTML=insuranceHTML;
+    ?null
 
-  state={
-    a,h,guides,p,r,m,share,added,
-    output,shareHTML,insuranceHTML
-  };
-}
+    :floor(p*n("refundRate")/100);
 
-function printReport() {
+  const monthly=empty("pensionMonthly")
 
-  if(!state) return alert("상담 조건을 확인하세요.");
+    ?null
 
-  const s=state;
+    :n("pensionMonthly");
 
-  $("printArea").innerHTML=`
-    <h1 style="text-align:center;color:#17365d">
-      조합원님을 위한 자산관리 안내
-    </h1>
-    <p style="text-align:center">
-      춘천신협 · ${new Date().toLocaleDateString("ko-KR")}
-    </p>
-    <hr>
-    <h2>예·적금 상담 결과</h2>
-    ${line("예·적금 원금",won(s.a.p))}
-    ${line("가입 기간",s.m+"개월")}
-    ${line("기본금리",s.r+"%")}
-    ${line("세후 이자",won(s.a.net))}
-    ${line("예상 만기금액",won(s.a.p+s.a.net))}
-    ${line("절세 예상액",won(s.a.saving))}
-    ${line("출자 우대 추가 세전이자",won(s.a.bonus))}
-    <h3>함께 확인할 자산관리 항목</h3>
-    ${s.guides.slice(0,4).map(tip).join("")}
-    ${s.h.known?`
-      <h3>건강보험료 참고</h3>
-      ${line("합산 금융소득",won(s.h.after))}
-      ${line(
-        s.h.type==="dependent"
-        ?"지역가입자 전환 가정 월 보험료"
-        :"월 예상 소득보험료",
-        won(s.h.total)
-      )}
-    `:""}
-    <hr>
-    <small>
-      본 자료는 모의계산 결과이며 확정적인 지급액이 아닙니다.
-      출자금은 예금자보호 대상이 아니며 배당 및 환급에 제한이
-      있을 수 있습니다. 공제는 중도해지 시 원금 손실이 발생할
-      수 있습니다. 세금과 건강보험료는 실제 자격 및 적용
-      연도의 법령을 확인해야 합니다.
-    </small>
-    <p style="text-align:center;font-weight:bold">춘천신협</p>
+  const pensionTotal=monthly===null
+
+    ?null
+
+    :p+monthly*120;
+
+  const insuranceEligible=
+
+    v("insuranceTaxfree")==="yes" &&
+
+    !empty("existingInsurance") &&
+
+    p+money("existingInsurance")<=100000000;
+
+  let output=`
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>비교 항목</th>
+
+          <th>정기예금</th>
+
+          <th>뉴보너스</th>
+
+          <th>연금공제</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr>
+
+          <td>납입원금</td>
+
+          <td>${won(p)}</td>
+
+          <td>${won(p)}</td>
+
+          <td>${won(p)}</td>
+
+        </tr>
+
+        <tr>
+
+          <td>수령 방식</td>
+
+          <td>매년 재예치</td>
+
+          <td>만기 일시금</td>
+
+          <td>매월 수령</td>
+
+        </tr>
+
+        <tr>
+
+          <td>10년 총수령액</td>
+
+          <td>
+            <b>${won(balance)}</b><br>
+            세후
+          </td>
+
+          <td>
+            ${refund===null
+              ?"설계서 확인"
+              :won(refund)}
+          </td>
+
+          <td>
+            ${pensionTotal===null
+              ?"설계서 확인"
+              :won(pensionTotal)}
+          </td>
+
+        </tr>
+
+        <tr>
+
+          <td>수익금</td>
+
+          <td>${won(balance-p)}</td>
+
+          <td>
+            ${refund===null
+              ?"미확인"
+              :won(refund-p)}
+          </td>
+
+          <td>
+            ${monthly===null
+              ?"미확인"
+              :won(monthly*120)}
+          </td>
+
+        </tr>
+
+        <tr>
+
+          <td>세금</td>
+
+          <td>${won(totalTax)}</td>
+
+          <td>
+            ${insuranceEligible && refund!==null
+              ?"0원 가정"
+              :"확인 필요"}
+          </td>
+
+          <td>
+            ${insuranceEligible && monthly!==null
+              ?"0원 가정"
+              :"확인 필요"}
+          </td>
+
+        </tr>
+
+        <tr>
+
+          <td>월 수령액</td>
+
+          <td>해당 없음</td>
+
+          <td>만기 지급</td>
+
+          <td>
+            ${monthly===null
+              ?"미확인"
+              :won(monthly)}
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
   `;
 
-  window.print();
+  if(refund!==null && refund<p) {
+
+    output+=warning(
+
+      "입력한 환급률이 100% 미만입니다. "+
+      "가입설계서 내용을 다시 확인하세요."
+
+    );
+
+  }
+
+  if(!insuranceEligible) {
+
+    output+=warning(
+
+      "보험차익 비과세 요건이 확인되지 않았습니다. "+
+      "공제 수령액은 세후 확정금액이 아닙니다."
+
+    );
+
+  }
+
+  output+=`<p class="muted">
+
+    예금은 일반과세 및 세후 이자 재예치를 가정합니다.
+    건보료는 이 비교표에서 차감하지 않았습니다.
+    연금공제는 입력한 월 수령액이 120개월간 유지되고
+    10년 후 원금이 반환되는 상속형 구조를 가정합니다.
+    실제 상품 구조와 지급 조건을 확인해야 합니다.
+    수령 시점에 따른 화폐의 시간가치는 반영하지 않았습니다.
+
+  </p>`;
+
+  output+=`
+
+    <details>
+
+      <summary>예금 연도별 재예치 결과</summary>
+
+      <table>
+
+        <tr>
+
+          <th>연차</th>
+
+          <th>금리</th>
+
+          <th>세후 이자</th>
+
+          <th>재예치 금액</th>
+
+        </tr>
+
+        ${yearly.map(y=>`
+
+          <tr>
+
+            <td>${y.year}년</td>
+
+            <td>${y.rate.toFixed(2)}%</td>
+
+            <td>${won(y.net)}</td>
+
+            <td>${won(y.balance)}</td>
+
+          </tr>
+
+        `).join("")}
+
+      </table>
+
+    </details>
+
+  `;
+
+  $("insuranceResult").innerHTML=output;
+
+  if(empty("bonusRate")) {
+
+    $("modelResult").innerHTML=
+
+      tip(
+
+        "해당 상품의 초년도 보너스이율을 "+
+        "확인한 후 입력하세요."
+
+      );
+
+  } else {
+
+    const publicRate=n("publicRate")/100;
+
+    const bonus=n("bonusRate")/100;
+
+    const factor=
+
+      (1+publicRate+bonus)*
+
+      Math.pow(1+publicRate,9);
+
+    $("modelResult").innerHTML=
+
+      line(
+        "사업비 차감 전 이론적 적립률",
+        (factor*100).toFixed(2)+"%"
+      )
+
+      +line(
+        "이론적 적립금",
+        won(p*factor)
+      );
+
+  }
+
+  insuranceState={
+
+    p,
+
+    balance,
+
+    refund,
+
+    monthly,
+
+    pensionTotal,
+
+    insuranceEligible,
+
+    yearly,
+
+    totalTax
+
+  };
+
 }
+
+
+/* =====================================
+   8. 다른 메뉴에 상담 데이터 불러오기
+===================================== */
+
+function loadConsultIncome() {
+
+  calculateConsult();
+
+  if(!consultState) {
+
+    alert("간편 수신 상담 조건을 확인하세요.");
+
+    return;
+
+  }
+
+  $("additionalIncome").value=
+
+    consultState.a.financial/10000;
+
+  $("additionalTaxIncome").value=
+
+    consultState.a.taxableFinancial/10000;
+
+  if(!empty("consultIncome")) {
+
+    $("healthIncome").value=
+
+      v("consultIncome");
+
+  }
+
+  if(v("consultHealthType")!=="unknown") {
+
+    $("healthType").value=
+
+      v("consultHealthType");
+
+  }
+
+  calculateHealthPage();
+
+}
+
+function loadCompareAmount() {
+
+  if(!consultState) {
+
+    alert("간편 수신 상담 조건을 확인하세요.");
+
+    return;
+
+  }
+
+  $("insuranceAmount").value=
+
+    consultState.a.principal/10000;
+
+  $("compareRate").value=
+
+    consultState.rate;
+
+  calculateInsurance();
+
+}
+
+
+/* =====================================
+   9. 고객용 출력 기능
+===================================== */
+
+function reportHeader(title) {
+
+  return `
+
+    <div style="text-align:center">
+
+      <p style="
+        font-weight:bold;
+        color:#17365d;
+        margin-bottom:8px
+      ">
+
+        춘천신협
+
+      </p>
+
+      <h1>${title}</h1>
+
+      <p>
+        상담일:
+        ${new Date().toLocaleDateString("ko-KR")}
+      </p>
+
+    </div>
+
+    <hr>
+
+  `;
+
+}
+
+function printConsult() {
+
+  calculateConsult();
+
+  if(!consultState) {
+
+    alert("상담 조건을 확인하세요.");
+
+    return;
+
+  }
+
+  const s=consultState;
+
+  let report=reportHeader(
+    "조합원님을 위한 자산관리 안내"
+  );
+
+  report+=`
+
+    <p>
+
+      금리뿐만 아니라 실제 남는 수익과
+      자금 사용 계획을 함께 살펴보았습니다.
+
+    </p>
+
+    <section>
+
+      <h2>01. 예·적금 예상 수익</h2>
+
+      ${line(
+        "예·적금 원금",
+        won(s.a.principal)
+      )}
+
+      ${line(
+        "가입 기간",
+        s.months+"개월"
+      )}
+
+      ${line(
+        "기본 연금리",
+        s.rate.toFixed(2)+"%"
+      )}
+
+      ${line(
+        "세전 이자",
+        won(s.a.gross)
+      )}
+
+      ${line(
+        "예상 세금",
+        won(s.a.tax)
+      )}
+
+      ${line(
+        "세후 이자",
+        won(s.a.net)
+      )}
+
+      ${line(
+        "만기 예상 수령액",
+        won(s.a.principal+s.a.net)
+      )}
+
+      ${line(
+        "일반과세 대비 절세액",
+        won(s.a.saving)
+      )}
+
+    </section>
+
+  `;
+
+  if(s.deposit && s.a.applied>0) {
+
+    report+=`
+
+      <section>
+
+        <h2>02. 출자 우대 혜택</h2>
+
+        ${line(
+          "우대 적용 금액",
+          won(s.a.applied)
+        )}
+
+        ${line(
+          "우대 적용 금리",
+          (s.rate+s.a.tier.bonus).toFixed(2)+"%"
+        )}
+
+        ${line(
+          "기본금리 적용 금액",
+          won(s.p-s.a.applied)
+        )}
+
+        ${line(
+          "추가 예상 우대이자",
+          won(s.a.bonus)
+        )}
+
+      </section>
+
+    `;
+
+  }
+
+  if(s.health) {
+
+    report+=`
+
+      <section>
+
+        <h2>03. 금융소득 및 건강보험료</h2>
+
+        ${line(
+          "합산 연 금융소득",
+          won(s.health.after)
+        )}
+
+        ${line(
+
+          s.health.type==="dependent"
+
+          ?"지역 전환 가정 월 보험료"
+
+          :"월 예상 보험료",
+
+          won(s.health.newPremium.total)
+
+        )}
+
+        ${s.health.type!=="dependent"
+
+          ?line(
+            "연 예상 보험료 증가",
+            won(s.health.annualIncrease)
+          )
+
+          :""
+
+        }
+
+        <p class="muted">
+
+          이자·배당소득만 반영한 모의 계산이며,
+          다른 소득 및 재산은 제외합니다.
+
+        </p>
+
+      </section>
+
+    `;
+
+  }
+
+  report+=`
+
+    <section>
+
+      <h2>04. 함께 확인할 자산관리 항목</h2>
+
+      ${s.guides.slice(0,3).map(tip).join("")}
+
+    </section>
+
+    <hr>
+
+    <p style="font-size:8.5pt">
+
+      본 안내서는 예상치이며 확정 수익이나 지급액을
+      보장하지 않습니다.
+      과세 유형은 실제 가입 자격 및 잔여 한도를
+      확인해야 합니다.
+      출자금은 예금자보호 대상이 아니며 배당 및
+      환급은 조합의 결산과 정관에 따라 달라집니다.
+      공제는 중도해지 시 원금 손실이 발생할 수
+      있습니다.
+      예금자보호 여부 및 한도는 관련 법령과
+      상품별 조건에 따릅니다.
+
+    </p>
+
+    <p style="
+      text-align:center;
+      font-weight:bold;
+      margin-top:15px
+    ">
+
+      조합원님의 소중한 자산을 함께 고민하는 춘천신협
+
+    </p>
+
+  `;
+
+  $("printArea").innerHTML=report;
+
+  window.print();
+
+}
+
+function printHealth() {
+
+  calculateHealthPage();
+
+  if(!healthState) {
+
+    alert("금융소득 입력 조건을 확인하세요.");
+
+    return;
+
+  }
+
+  const h=healthState.h;
+
+  let report=reportHeader(
+    "금융소득 건강보험료 예상 안내"
+  );
+
+  report+=line(
+    "건강보험 유형",
+    healthNames[h.type]
+  );
+
+  report+=renderHealth(
+
+    h,
+
+    healthState.taxIncome
+
+  ).replace(/class="hero"/g,'class="tip"');
+
+  report+=`
+
+    <hr>
+
+    <p style="font-size:9pt">
+
+      본 자료는 ${n("baseYear")}년 설정 요율을
+      적용한 참고용 모의 계산입니다.
+      피부양자의 자격 유지 및 지역가입자 전환 여부를
+      확정하지 않습니다.
+      실제 보험료는 국민건강보험공단에 확인하시기
+      바랍니다.
+
+    </p>
+
+  `;
+
+  $("printArea").innerHTML=report;
+
+  window.print();
+
+}
+
+
+/* =====================================
+   10. AI 상담 분석용 자료 생성
+===================================== */
 
 async function copyAI() {
 
-  if(!state) return alert("상담 조건을 확인하세요.");
+  calculateConsult();
 
-  const s=state;
+  if(!consultState) {
+
+    alert("상담 조건을 확인하세요.");
+
+    return;
+
+  }
+
+  const s=consultState;
+
+  const purpose=
+
+    $("purpose").selectedOptions[0].textContent;
 
   const prompt=`
-신협 직원의 금융상품 상담 보조 역할을 해주세요.
 
-아래 확인된 모의 계산값으로 고객에게 설명할
-간결한 상담 문구와 A4 1장 제안서를 작성하세요.
+당신은 신협 직원의 금융상품 상담을 보조하는
+자산관리 설명 전문가입니다.
 
-예·적금 원금: ${won(s.a.p)}
-금리: ${s.r}%
-기간: ${s.m}개월
+다음 모의 계산 자료를 활용하여 고객에게 전달할
+A4 1장 분량의 자산관리 제안서를 작성하세요.
+
+[고객 상담 조건]
+
+예·적금 원금: ${won(s.a.principal)}
+
+기본 연금리: ${s.rate}%
+
+가입 기간: ${s.months}개월
+
 세전 이자: ${won(s.a.gross)}
-세후 이자: ${won(s.a.net)}
-예상 절세액: ${won(s.a.saving)}
-출자 합계: ${won(s.share)}
-신규 출자: ${won(s.added)}
-출자 우대 추가 세전이자: ${won(s.a.bonus)}
-건보료 반영 금융소득:
-${s.h.known?won(s.h.after):"미확인"}
 
-상담 확인 사항:
+예상 세금: ${won(s.a.tax)}
+
+세후 이자: ${won(s.a.net)}
+
+만기 예상 수령액:
+${won(s.a.principal+s.a.net)}
+
+일반과세 대비 절세 예상액:
+${won(s.a.saving)}
+
+출자금 합계:
+${won(s.share)}
+
+추가 출자 예정 금액:
+${won(s.added)}
+
+출자 우대 적용 금액:
+${won(s.a.applied)}
+
+출자 우대 추가이자:
+${won(s.a.bonus)}
+
+금융소득:
+${s.health?won(s.health.after):"미확인"}
+
+월 보험료:
+${s.health?won(s.health.newPremium.total):"미확인"}
+
+건강보험 유형:
+${s.health?healthNames[s.health.type]:"미확인"}
+
+고객의 자금 사용 목적:
+${purpose}
+
+[직원 상담 확인사항]
+
 ${s.guides.join("\n")}
 
-고객의 자금 사용 계획: ${
-  $("purpose").selectedOptions[0].textContent
-}
+[작성 원칙]
 
-작성 원칙:
-1. 입력된 계산값을 변경하지 말 것.
-2. 고객의 자금 사용 계획과 상품 적합성을 우선할 것.
-3. 검증되지 않은 수익이나 절세를 보장하지 말 것.
-4. 출자금의 예금자보호 제외 및 환급 제한 설명.
-5. 공제의 중도해지 손실과 비과세 요건 설명.
-6. 건강보험 피부양자 자격을 단정하지 말 것.
-7. 금융소비자가 스스로 판단할 수 있도록
-   장점과 단점을 함께 제시할 것.
-8. 미확인 사항은 확인 필요라고 표시할 것.
+1. 입력한 계산값을 임의로 변경하지 않습니다.
+
+2. 고객에게 가장 적합한 상담 방향을
+   우선순위대로 정리합니다.
+
+3. 고객에게 실제로 전달할 수 있는
+   쉬운 설명 문구를 작성합니다.
+
+4. 금리, 절세액, 예상 보험료 등
+   고객이 이해하기 쉬운 숫자를 강조합니다.
+
+5. 출자금은 예금자보호 대상이 아니며
+   배당 및 환급에 제한이 있음을 설명합니다.
+
+6. 공제상품의 비과세 조건과
+   중도해지 원금 손실 가능성을 설명합니다.
+
+7. 건강보험료는 이자·배당소득만
+   반영한 모의 계산이라고 표시합니다.
+
+8. 피부양자 자격 상실 여부를
+   단정하지 않습니다.
+
+9. 미확인 상품 환급률이나 수익을
+   임의로 만들어내지 않습니다.
+
+10. 고객의 자발적인 판단을 돕고
+    특정 상품의 가입을 강요하지 않습니다.
+
+11. 장점뿐 아니라 위험과 단점도
+    균형 있게 설명합니다.
+
+12. 고객 개인정보를 요청하거나
+    추가하지 않습니다.
+
 `;
 
   try {
+
     await navigator.clipboard.writeText(prompt);
-    alert("복사 완료. 승인된 AI 환경에 붙여넣으세요.");
+
+    alert(
+
+      "AI 분석용 상담 자료가 복사되었습니다. "+
+      "조합에서 승인한 AI 환경에서 사용하세요."
+
+    );
+
   } catch(e) {
-    window.prompt("아래 내용을 복사하세요.",prompt);
+
+    window.prompt(
+
+      "아래 내용을 복사하세요.",
+
+      prompt
+
+    );
+
   }
+
 }
 
-document.addEventListener("input",calculate);
-document.addEventListener("change",calculate);
 
-calculate();
+/* =====================================
+   11. 초기화 및 실행
+===================================== */
+
+function resetAll() {
+
+  if(confirm(
+
+    "현재 상담과 계산 기준을 모두 초기화하시겠습니까?"
+
+  )) {
+
+    window.location.reload();
+
+  }
+
+}
+
+function calculateAll() {
+
+  calculateConsult();
+
+  calculateHealthPage();
+
+  calculateInsurance();
+
+}
+
+document.addEventListener(
+
+  "input",
+
+  event=>{
+
+    if(event.target.matches("input,select")) {
+
+      calculateAll();
+
+    }
+
+  }
+
+);
+
+document.addEventListener(
+
+  "change",
+
+  event=>{
+
+    if(event.target.matches("input,select")) {
+
+      calculateAll();
+
+    }
+
+  }
+
+);
+
+calculateAll();
+
 </script>
 
 </body>
